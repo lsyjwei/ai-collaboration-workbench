@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-06",
+  "scope": "仅登记八组已选对照引用的来源编号。完整稿、附件及历史会话由原作者保管。",
+  "sources": {
+    "card_ai": {
+      "sha256": "e663bfe56316283123841962836489f7de29f3447cbedfb3afefc642a0be5cb7",
+      "locator_unit": "line, one-based",
+      "extraction_normalization": "仅移除UTF-8 BOM并统一换行符；正文、标点和空行保留"
+    },
+    "card_user": {
+      "sha256": "4a61ab37f4d7344b4e3fa9659a81279dc9ceff15de8cd87e9311a5a8ee73c0ed",
+      "locator_unit": "line, one-based",
+      "extraction_normalization": "仅移除UTF-8 BOM并统一换行符；正文、标点和空行保留"
+    },
+    "exam_ai": {
+      "sha256": "e6d5749fa9c6b0035e53edacd6b9739c038bdc944b30e6ba1876d9167e59f237",
+      "locator_unit": "line, one-based",
+      "extraction_normalization": "仅移除UTF-8 BOM并统一换行符；正文、标点和空行保留"
+    },
+    "exam_latest": {
+      "sha256": "10b55fb2e2acf4027fdc9aabbaf6cdc2b5f6cc03003044e6c2d5204e7737d8c2",
+      "locator_unit": "OOXML body paragraph, one-based; not page number"
+    }
+  }
+}

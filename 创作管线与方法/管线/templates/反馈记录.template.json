@@ -1,0 +1,15 @@
+{
+  "title": "本次修改主题",
+  "actor": "user",
+  "acceptance": "pending",
+  "acceptance_scope": "none",
+  "quote": "填入真实作者原话，不提供原因时明确未知",
+  "evidence_path": "填入真实会话摘录或人工修改归属文件路径",
+  "observed_change": "仅描述前后文本实际变化",
+  "interpretation": "AI对修改意义的解释候选，与作者原话分开",
+  "applicability": "该判断适用于什么文本和情境",
+  "generation_action": "下一次写作可以具体怎样做",
+  "do_not_generalize_as": "不能因此得出的普遍规则",
+  "before_excerpt": "精确复制修改前片段；全文比较时删除本字段",
+  "after_excerpt": "精确复制修改后片段；全文比较时删除本字段"
+}

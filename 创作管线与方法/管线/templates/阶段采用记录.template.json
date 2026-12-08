@@ -1,0 +1,8 @@
+{
+  "stage": "concept",
+  "actor": "user",
+  "acceptance": "accepted",
+  "quote": "必须用真实作者确认替换；此模板不是作者确认",
+  "evidence_path": "真实来源摘录路径",
+  "document_sha256": "由AI计算实际被确认的文档哈希，不能用后续改版的哈希替代"
+}

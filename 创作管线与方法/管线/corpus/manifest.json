@@ -1,0 +1,13 @@
+{
+  "purpose": "个人改稿对照的公开版本。保存已选前后文本、来源编号及适用范围，去掉历史会话和旧机坐标。",
+  "files": [
+    {
+      "file": "seed.jsonl",
+      "sha256": "b149de2cf8957abb314782834de380fe91d31aac7cb5c12369ad09ea43f742a0"
+    },
+    {
+      "file": "seed-sources.json",
+      "sha256": "3eb769e3828cea1bd76e0bbb61165348314f6475c842a91a2169d60f072a7317"
+    }
+  ]
+}

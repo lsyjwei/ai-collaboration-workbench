@@ -1,0 +1,56 @@
+{
+  "id": "starter",
+  "title": "空白创作案例",
+  "delivery_root": "交付",
+  "stages": [
+    {
+      "id": "concept",
+      "title": "创作概念",
+      "document": "input/01-创作概念.md",
+      "allowed_artifacts": [
+        "concept_brief"
+      ]
+    },
+    {
+      "id": "premise",
+      "title": "主线与本段设计",
+      "document": "input/02-主线与本段设计.md",
+      "allowed_artifacts": [
+        "premise_design"
+      ]
+    },
+    {
+      "id": "characters",
+      "title": "人物与关系",
+      "document": "input/03-人物与关系.md",
+      "allowed_artifacts": [
+        "character_relationship_design"
+      ]
+    },
+    {
+      "id": "beats",
+      "title": "剧情节拍",
+      "document": "input/04-剧情节拍.md",
+      "allowed_artifacts": [
+        "beat_sheet"
+      ]
+    },
+    {
+      "id": "draft",
+      "title": "完整正文",
+      "document": "input/05-正文任务.md",
+      "allowed_artifacts": [
+        "script"
+      ]
+    },
+    {
+      "id": "review",
+      "title": "人工评审与修订",
+      "document": "input/06-评审与采用记录.md",
+      "allowed_artifacts": [
+        "revision",
+        "review_report"
+      ]
+    }
+  ]
+}

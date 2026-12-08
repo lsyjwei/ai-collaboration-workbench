@@ -1,0 +1,2995 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 叙事策划工作与理论手册</title>
+<style>:root{--bg:#f6f4ed;--paper:#fffef9;--ink:#203a34;--teal:#175d51;--line:#d7ddd2;--muted:#51655c;--sand:#f6eddd;--deep:#143e36}*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",sans-serif}a{color:#076455;text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid #b77235;outline-offset:2px}.hero{padding:36px max(6vw,22px) 35px;background:var(--deep);color:white;border-bottom:5px solid #caac7f}.hero h1{margin:5px 0;font-size:clamp(32px,4vw,57px);line-height:1.33;letter-spacing:-.045em}.hero p{margin:8px 0 0;color:#edf2e8;max-width:64em}.hero a{color:#e6efd8}.eyebrow,.hero small{font-size:13px;font-weight:700;letter-spacing:.06em}.shell{max-width:1450px;display:grid;grid-template-columns:175px minmax(0,1fr);gap:28px;margin:auto;padding:28px clamp(12px,3.5vw,55px) 64px}nav{position:sticky;align-self:start;top:20px}nav a{display:block;padding:7px 9px;font-size:15px;text-decoration:none;border-bottom:1px solid var(--line)}nav a:hover{background:#e6eee4}main{min-width:0}section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.5vw,38px);margin-bottom:22px}h2{font-size:clamp(24px,2.5vw,35px);line-height:1.4;margin:0 0 13px}h3{font-size:22px;line-height:1.45;color:var(--deep);margin:4px 0 8px}h4{font-size:18px;margin:19px 0 3px}p{margin:7px 0 12px}b,strong{font-weight:700}.eyebrow,.subtle,.ref,.source{color:var(--muted)}.subtle,.source,.ref{font-size:14px}.reading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0}.reading div{padding:13px 16px;border:1px solid var(--line);border-radius:6px;background:#f4f6ee}.reading b,.reading a,.reading small{display:block}.reading small{color:var(--muted)}.flow,.index,.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.links{display:inline-flex}.flow{margin:17px 0}.flow span,.links a,.index a{border:1px solid #cbd9cd;background:#ecf3eb;border-radius:6px;padding:4px 9px;text-decoration:none}.links a,.index a{font-size:14px}.index{margin:17px 0}.index a:hover,.links a:hover{background:#dbeae0}.flow i{font-style:normal}.workitem,.design,.kind,.lesson,#kb,#corp,#common{padding:18px 0 12px;border-top:1px solid var(--line)}.accept{border-left:3px solid #74a68d;padding-left:13px}.index+.workitem{margin-top:20px}details{margin:12px 0;border:1px solid var(--line);border-radius:7px;overflow:clip}summary{padding:9px 13px;color:var(--teal);font-weight:700;background:#f1f5ed;cursor:pointer}.inner{padding:7px 16px 12px}.proc{padding-left:1.6em}.proc>li{margin-bottom:12px}.proc p{margin:2px 0}.scroll{max-width:100%;overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:9px 12px}thead th{background:#29574a;color:white}tbody th{min-width:7em;background:#f2f5ed}td{min-width:9em}td p{margin:3px 0}blockquote,.prompt{padding:12px 16px;background:var(--sand);border-left:3px solid #aa7443;margin:14px 0}dt{font-weight:700;margin:9px 0 0}dd{margin:3px 0 8px 1em}.tree{padding-left:1.5em;font-size:14px}.tree li{margin:3px 0}.tree ul{border-left:1px solid var(--line)}:target{scroll-margin-top:12px}article:target{border-top-color:#4b8875}.srcbox{padding:9px 13px;background:#f6f3e9;color:var(--muted)}@media(max-width:820px){.shell{grid-template-columns:1fr;gap:12px}nav{position:static;display:flex;flex-wrap:wrap}nav a{font-size:13px}.hero{padding-top:24px}.inner{padding:5px 10px}section{padding:15px}.reading{grid-template-columns:1fr 1fr}}@media(max-width:480px){.reading{grid-template-columns:1fr}.scroll table{min-width:550px}body{font-size:15px}}@media print{nav{display:none}.shell{display:block;padding:0}section{border:0}.hero{background:white;color:black}.hero p,.hero a{color:#273f30}h2,h3{break-after:avoid}.index{display:none}p{orphans:2}}
+.groupindex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}.groupcard{border:1px solid var(--line);border-radius:8px;padding:13px 16px;background:#f4f6ee}.groupcard .grouplink{font-size:17px;font-weight:700}.groupcard small{float:right;color:var(--muted)}.groupcard ul{padding-left:1.25em;margin:6px 0 0}.groupcard li{line-height:1.55;margin:4px 0}.groupcard li a{font-size:14px}.typegroup{background:transparent;margin:22px 0;padding:17px 0 0;border:0;border-radius:0;border-top:3px solid #7a9e87}.typegroup>h3{font-size:25px}.groupcriterion{color:var(--muted);margin-bottom:10px}.typegroup .kind>h4{font-size:20px;margin:3px 0 6px;line-height:1.45}.fieldref{font-size:14px}.pilotbranch{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.pilotbranch dt{margin-top:10px}.pilotbranch dd{margin-left:0}.tree li:target{background:#edf5e6}@media(max-width:650px){.groupindex{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="hero">
+<small>岗位学习手册　/　游戏文案与 AI 生产</small>
+<h1>AI 叙事策划怎样工作</h1>
+<p>按工作找步骤，按文本类型查依赖，按问题回到理论。每项方法都能查到由谁判断、怎样验收，以及什么时候需要换做法。</p>
+</header>
+<div class="shell">
+<nav aria-label="目录">
+
+<a href="#read">一小时阅读路线</a>
+<a href="#route">按任务选路径</a>
+<a href="#work">13 项工作流程</a>
+<a href="#assets">设定、知识与语料</a>
+<a href="#types">六大类 · 19 小类文本</a>
+<a href="#pilot">试点、提效与研发包</a><a href="#theory">23 讲理论索引</a>
+<a href="#sources">资料与 XMind</a>
+<a href="AI叙事策划工作与理论导航.xmind">打开工作导图 ↗</a>
+</nav>
+<main>
+<section id="read">
+<h2>怎样用这本手册</h2>
+<p>这个岗位在项目里承担内容交付，同时和 AI 平台同事建设工具与管线。按 HR 转述，两类工作的占比约为 30–40% 和 60–70%。两条线共享项目事实、过审尺度与使用反馈；真实分工和验收终点由项目确定。</p>
+<div class="reading">
+<div>
+<b>0–10 分钟</b>
+<a href="#route">看工作关系和入口</a>
+<small>辨认目标、依赖和可停的位置。</small>
+</div>
+<div>
+<b>10–30 分钟</b>
+<a href="#work">读 13 项工作</a>
+<small>先读各项入口和交付，再展开眼前要做的流程。</small>
+</div>
+<div>
+<b>30–48 分钟</b>
+<a href="#assets">读设计与资料</a>
+<small>重点看世界书、角色卡、知识、语料和评测。</small>
+</div>
+<div>
+<b>48–60 分钟</b>
+<a href="#types">按六大类选文本、查理论</a>
+<small>查其原件、写作与验收，再回看对应课程。</small>
+</div>
+</div>
+<p>读过的前六步对应接单 → 找依据 → 试写 → 改稿 → 审稿 → 交版本。遇到不同类型时，保留这些通用动作，替换每一步要核的对象。比如“审稿”在人物戏里要连读场景，在界面文案里要复现操作后果。</p>
+<p class="subtle">查阅方式　工作用 W01–W13，文本类型用 T01–T19，设计资料用 D01–D07，课程用 L01–L23。编号可在浏览器和 XMind 中搜索。<a href="AI叙事策划工作与理论导航.xmind">打开配套 XMind</a>
+</p>
+</section>
+<section id="route">
+<h2>按当前任务选择工作路径</h2>
+<p>需要真实出稿时，写稿与分类型调查可以并行。任务只要求一份简报时，策划确认后便可交付；要建可复用工具时，再验证第二位使用者能否独立完成。先找到需求、权威资料和验收人，再决定先后。</p>
+<div class="flow">
+<span>创意搜集／需求／选材</span>
+<i>→</i>
+<span>设计与取材</span>
+<i>→</i>
+<span>写稿与审定</span>
+<i>→</i>
+<span>配置与实机</span>
+</div>
+<p>评测和维护贯穿各站。规则变更回到设计与知识库；值得复用的改稿回到语料与提示；实现错误回到配置。需要研发投入时，先把使用者、重复问题和验收办法说清。</p>
+<p class="fieldref">选择版本试点　<a href="#pilot-scope">确认当前需求</a>　·　<a href="#pilot-types">主交付与小样</a>　·　<a href="#pilot-check">何时验证提效</a></p><details class="">
+<summary>展开 15 种任务入口、步骤和首件交付</summary>
+<div class="inner">
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th scope="col">触发情形</th>
+<th scope="col">顺序或并行关系</th>
+<th scope="col">本轮可交什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">版本要交稿</th>
+<td>
+<span class="links">
+<a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W03">03 盘点文本类型与生产难点</a> <a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W08">08 配置交付、实机与本地化验收</a>
+</span>
+<p>按文本类型查依赖，先保交付；其余类型的调查可以并行。</p>
+</td>
+<td>可使用的已审版本与当前验收状态</td>
+</tr>
+<tr>
+<th scope="row">现有文本类型和痛点不清</th>
+<td>
+<span class="links">
+<a href="#W03">03 盘点文本类型与生产难点</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+<p>先盘本版实际文本，再按类型取样和核对负担。</p>
+</td>
+<td>有覆盖范围的调查结论</td>
+</tr>
+<tr>
+<th scope="row">重要剧情或人物设计尚未成形</th>
+<td>
+<span class="links">
+<a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W04">04 制定评价标准、标注与内容评测</a>
+</span>
+<p>主笔先定设定、行动、关系转折，再试表达变体。</p>
+</td>
+<td>获准的设计记录或一场戏</td>
+</tr>
+<tr>
+<th scope="row">设定冲突、多人找不到事实</th>
+<td>
+<span class="links">
+<a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W06">06 优化知识取用、上下文和提示词</a>
+</span>
+<p>先找到有权的原件，明确有效范围，再整合为可检索资料。</p>
+</td>
+<td>可回源的知识条目</td>
+</tr>
+<tr>
+<th scope="row">已有稿但经常退回</th>
+<td>
+<span class="links">
+<a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W06">06 优化知识取用、上下文和提示词</a>
+</span>
+<p>从退改裁定尺度和原因，按证据改一个因素。</p>
+</td>
+<td>评分规程、改动及复测</td>
+</tr>
+<tr>
+<th scope="row">定稿很多，想建可复用语料</th>
+<td>
+<span class="links">
+<a href="#W05">05 建设、使用与维护项目语料库</a> <a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W06">06 优化知识取用、上下文和提示词</a>
+</span>
+<p>按场景和来源收集版本组，校准标注，选审定示例试用。</p>
+</td>
+<td>可查可撤的语料子集</td>
+</tr>
+<tr>
+<th scope="row">材料有了，模型总用错</th>
+<td>
+<span class="links">
+<a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W04">04 制定评价标准、标注与内容评测</a>
+</span>
+<p>查实际输入，分别验检索命中、给对证据后的生成及整体结果。</p>
+</td>
+<td>错误位置、改动与新题结果</td>
+</tr>
+<tr>
+<th scope="row">海外节庆或玩家热梗</th>
+<td>
+<span class="links">
+<a href="#W11">11 创意资料搜集、分类与入库</a> <a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W04">04 制定评价标准、标注与内容评测</a>
+</span>
+<p>查原语境、本地化复核，项目内重写；上线反馈有条件时回收。</p>
+</td>
+<td>可追溯参考或已审活动表达</td>
+</tr>
+<tr>
+<th scope="row">创意材料零散</th>
+<td>
+<span class="links">
+<a href="#W11">11 创意资料搜集、分类与入库</a>
+</span>
+<p>围绕真实主题收集整理，请另一人复找。</p>
+</td>
+<td>可独立交付主题资料卡</td>
+</tr>
+<tr>
+<th scope="row">需求只有一句话</th>
+<td>
+<span class="links">
+<a href="#W12">12 把自然语言需求整理为创意简报</a>
+</span>
+<p>保留原话，核关键未知，请提需者确认。</p>
+</td>
+<td>可交接的创意简报</td>
+</tr>
+<tr>
+<th scope="row">有简报、有资料，要选参考</th>
+<td>
+<span class="links">
+<a href="#W13">13 按创意需求推荐素材并吸收反馈</a>
+</span>
+<p>按实际约束短列，给理由和出处，接反馈。</p>
+</td>
+<td>可用于决策的素材清单</td>
+</tr>
+<tr>
+<th scope="row">希望直接做工具</th>
+<td>
+<span class="links">
+<a href="#W07">07 搭建 AI 叙事工作流</a> <a href="#W09">09 把已验证的步骤做成内部工具</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+<p>先确定用户与一项任务，人工走通后再做小范围原型。</p>
+</td>
+<td>能由第二人独立使用的工具</td>
+</tr>
+<tr>
+<th scope="row">文字正确，实机或翻译异常</th>
+<td>
+<span class="links">
+<a href="#W08">08 配置交付、实机与本地化验收</a>
+</span>
+<p>按键、语言、触发和构建定位，返修后复走相邻状态。</p>
+</td>
+<td>实机或 LQA 复验结果</td>
+</tr>
+<tr>
+<th scope="row">多位使用者各走各的</th>
+<td>
+<span class="links">
+<a href="#W07">07 搭建 AI 叙事工作流</a> <a href="#W09">09 把已验证的步骤做成内部工具</a>
+</span>
+<p>先理交接权责和回退；反复需要人手抄的步骤再实现。</p>
+</td>
+<td>可接手的流程及操作记录</td>
+</tr>
+<tr>
+<th scope="row">要决定是否扩大试点</th>
+<td>
+<span class="links">
+<a href="#W10">10 核算质量、合格产量与团队成本</a> <a href="#W04">04 制定评价标准、标注与内容评测</a>
+</span>
+<p>按同类工单、统一终点对比质量和总人时。</p>
+</td>
+<td>有范围的扩大、调整或结束建议</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+</section>
+<section id="work">
+<h2>十三项工作怎样从开始做到完成</h2>
+<p>每项都给出启动条件、依据与对接人、操作顺序、判断与验收、可复用的工作用语。点击流程可以按步骤做；到达交付条件后，根据新需求选择是否继续。</p>
+<div class="index">
+<a class="node" href="#W01">W01 项目设定、设计文档与海外热点</a>
+<a class="node" href="#W02">W02 独立创作与 AI 辅助出稿</a>
+<a class="node" href="#W03">W03 盘点文本类型与生产难点</a>
+<a class="node" href="#W04">W04 制定评价标准、标注与内容评测</a>
+<a class="node" href="#W05">W05 建设、使用与维护项目语料库</a>
+<a class="node" href="#W06">W06 优化知识取用、上下文和提示词</a>
+<a class="node" href="#W07">W07 搭建 AI 叙事工作流</a>
+<a class="node" href="#W08">W08 配置交付、实机与本地化验收</a>
+<a class="node" href="#W09">W09 把已验证的步骤做成内部工具</a>
+<a class="node" href="#W10">W10 核算质量、合格产量与团队成本</a>
+<a class="node" href="#W11">W11 创意资料搜集、分类与入库</a>
+<a class="node" href="#W12">W12 把自然语言需求整理为创意简报</a>
+<a class="node" href="#W13">W13 按创意需求推荐素材并吸收反馈</a>
+</div>
+<article id="W01" class="workitem">
+<div class="eyebrow">工作 01</div>
+<h3>项目设定、设计文档与海外热点</h3>
+<p>当不同写作者对世界规则、角色立场或活动用语理解不同，先确定哪份材料有权决定这件事。</p>
+<p class="accept">
+<b>交付与验收</b>　交付设计条目、引用关系、待决项及经手人。另一位文案能在具体状态下说清哪些内容可以写、哪些要回问。</p>
+<p class="ref">直接查阅　<a href="#D01">世界书</a>　<a href="#D02">角色卡</a>　<a href="#kb">知识库</a>　<a href="#corp">语料库</a>　<a href="#R01">出处与缺项</a>　<a href="#R02">从需求追到文本</a>　</p>
+<details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　叙事主笔给世界观、人物与时间线；玩法经手人给状态和结果；运营与本地化解释地区用语。优先取能定位的当前原件。</p>
+<ol class="proc">
+<li>
+<b>界定资料用途</b>
+<p>标清这是世界规则、角色设计、任务条件，还是仅供构思的外部参考。一份文档里的定案和提议分别标记。</p>
+</li>
+<li>
+<b>形成可引用条目</b>
+<p>按地区、时期、角色阶段或剧情路径拆开。每项写明内容、出处、适用条件、例外和决定人。七类设计文档分别见 D01–D07。</p>
+</li>
+<li>
+<b>让使用者反查</b>
+<p>给文案一项实际需求，要求找到适用设定、解释为何另一版本不能用，并回到原件。两份生效资料打架时记录两处证据，请各自维护人裁定。</p>
+</li>
+<li>
+<b>跟随版本更新</b>
+<p>原件变更后查被引用的文本、翻译、检索条目和提示示例。旧记录保留生效区间，当前入口指向新版本。</p>
+</li>
+</ol>
+<h4>海外热点怎样持续进入创作</h4>
+<ol>
+<li>运营或本地化按地区、语言和社区发来原始信号，保留原帖链接、日期、语境和所指人群。多个转发可能来自同一来源。</li>
+<li>判断是长期的类型惯例、短期流行，还是局部社群的内部笑话；记录本地玩家怎样理解，以及使用条件、歧义、授权和预期寿命。</li>
+<li>作者提炼能借的喜剧机制、动作或情绪，用项目人物与世界规则重新表达。主笔和本地化分别审核角色分寸及地区理解。</li>
+<li>运营记录采用位置、曝光环境、误解反馈或过期信号。约定何时撤换，再把已审项目表达送入语料库。尚待复核的观察留在灵感库。</li>
+</ol>
+<p>
+<b>专有名词</b>　设定连续性（continuity）／来源追溯（provenance）</p>
+<blockquote>“我需要知道这条设定从哪一章开始成立，以及谁能确认例外。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L01">第 01 讲</a> <a href="#L09">第 09 讲</a> <a href="#L11">第 11 讲</a> <a href="#L15">第 15 讲</a> <a href="#L16">第 16 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W02" class="workitem">
+<div class="eyebrow">工作 02</div>
+<h3>独立创作与 AI 辅助出稿</h3>
+<p>拿到一项实际文本需求，先决定需要作者亲自作哪些叙事选择、哪些局部适合交给模型。</p>
+<p class="accept">
+<b>交付与验收</b>　主笔或指定审核人有足够材料判采用、局改或退回。交稿的后续配置与玩家端复验见工作 08。</p>
+<p class="fieldref">对应资料　<a href="#types">六大类与写法</a>　·　<a href="#G01">共用接单字段</a>　·　<a href="#pilot-scope">一项需求拆成多份交件</a></p><details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　需求策划说明玩家要理解或感受到什么；负责文案核人物与文风；需要时找演出、UI 或配置。</p>
+<ol class="proc">
+<li>
+<b>认清交付件</b>
+<p>同一事件可能有对白、日志、按钮。分别标文本类型、出现时机、玩家已知、阅读时长及验收人。点 T01–T19 查本类差异。</p>
+</li>
+<li>
+<b>先做创作决定</b>
+<p>长戏先定人物目标、阻力、行动与关系转折；交互稿先定动作及后果；成组短句先定角色间的声线差异。决定采用手写、模板、模型候选或混合。</p>
+</li>
+<li>
+<b>写初稿并保留过程</b>
+<p>要认清自己的创作判断时先独立起稿。正式生产按团队流程交稿；用 Gemini 时保存实际输入、全部候选和人工取舍。有对照目标时才要求两种方法都跑。</p>
+</li>
+<li>
+<b>按显示单元编辑</b>
+<p>作者核事实，整组连读或走分支，挑出同质化、动机断层、误导操作之处。提交版本、可解释的改动和待确认项。</p>
+</li>
+</ol>
+<p>
+<b>专有名词</b>　创作意图（creative intent）／基线（baseline）</p>
+<blockquote>“这场关系变化由作者定；我想用模型试不同的回应，再连读前后两场。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L01">第 01 讲</a> <a href="#L03">第 03 讲</a> <a href="#L07">第 07 讲</a> <a href="#L12">第 12 讲</a> <a href="#L16">第 16 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W03" class="workitem">
+<div class="eyebrow">工作 03</div>
+<h3>盘点文本类型与生产难点</h3>
+<p>需要知道项目在产什么、哪个环节值得改进。单张工单仅支持本单结论。</p>
+<p class="accept">
+<b>交付与验收</b>　交可追溯的类型清单、分类型证据和优先级理由；每个结论都有适用范围和仍缺的材料。</p>
+<p class="fieldref">对应资料　<a href="#types">按六大类盘点</a>　·　<a href="#G02">版本状态口径</a>　·　<a href="#pilot-types">可选试点组合</a></p><details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　排期、已实现画面、文本配置、初终稿和审核记录；找各系统策划、文案、项目管理及配置逐类核对。</p>
+<ol class="proc">
+<li>
+<b>定范围与单位</b>
+<p>以版本或时间窗划界。按交付单元归类，标本版已见、已排期、待证实或不适用。类型用 T 编号，节庆、角色、地区可兼作标签。</p>
+</li>
+<li>
+<b>分类型取证</b>
+<p>各类抽顺利与退回的单，覆盖不同难度和作者。跟一次操作、访经手人，再查排期与时间记录。分别记实际人时、等待、返工与原因。</p>
+</li>
+<li>
+<b>比较同类及不同类型</b>
+<p>先报每类样本和任务量；用同一统计口径估可影响的人时。低频高风险、审稿排队、工具权限单列，防止被平均数遮住。</p>
+</li>
+<li>
+<b>复核并选范围</b>
+<p>与原团队核解释，明确本次覆盖哪些类型。只有一例或口述时注明待验证；有下一批真实任务时选一个可验证的改进。</p>
+</li>
+</ol>
+<p>
+<b>专有名词</b>　分层抽样（stratified sampling）／流程瓶颈（bottleneck）</p>
+<blockquote>“目前只能说明这批关系互动常在称呼上返工；UI 那组要另查。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L14">第 14 讲</a> <a href="#L19">第 19 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W04" class="workitem">
+<div class="eyebrow">工作 04</div>
+<h3>制定评价标准、标注与内容评测</h3>
+<p>已有不同质量的候选或发生反复退改，需要把“感觉不对”变成审稿人能重复使用的判断。</p>
+<p class="accept">
+<b>交付与验收</b>　交评分规程、标注记录、含分母的结果与典型证据。抽另一批同类稿，审稿人能按规程解释为何过、为何回。</p>
+<p class="ref">改后重跑旧错及相邻已通过题，叫<b>回归测试</b>；定版后在调试中未使用的同类新任务上验证，叫<b>留出集评测</b>。两项结果分开记。</p>
+<p class="fieldref">对应资料　<a href="#pilot-check">对照与质量</a>　·　<a href="#pilot-types">不同试点怎样验</a></p><details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　采集过审稿、原稿、修改意见和原始需求。玩法确认事实尺度，主笔定义创作取舍，QA 核可执行限制。</p>
+<ol class="proc">
+<li>
+<b>定评价单位、用途和边界</b>
+<p>一条 UI、一组关系反应、一场分支戏各自设题。区分事实或实现硬错、可编辑问题和开放偏好。允许多种好答案。</p>
+</li>
+<li>
+<b>从改稿归纳尺度</b>
+<p>对照原句、改句、理由，写出每一档能观察到的行为，配正例、反例及例外。先由两位评审独立标同组，再裁决分歧。</p>
+</li>
+<li>
+<b>冻结规则，组织评测</b>
+<p>按工单或剧情线分开发、回归、留出题；盲化来源，用相同候选预算。标证据、严重度、处置及版本；记录争议和不适用。</p>
+</li>
+<li>
+<b>归因并复测</b>
+<p>分别统计关键硬错和类型内表达质量。追到来源、取材、生成、审核或配置。修一项后跑旧错和相邻已通过题，再用独立留出题验证迁移。</p>
+</li>
+</ol>
+<h4>把“写得好”拆成能判的内容</h4>
+<dl>
+<dt>必须退回的错</dt>
+<dd>与当版规则冲突、角色提前知道真相、误导操作、泄露未解锁内容、破坏占位符等。核准其依据与范围后，再定义是否一票退回。</dd>
+<dt>影响写作质量的差异</dt>
+<dd>日常对白成组判角色辨识度与重复；关系戏判行动、潜台词与情绪转折；选择判意图与反馈；活动判吸引力与地区语境；功能稿判可读性、准确性与补救路径。可按“可直接采用／局改可用／需重写”分档，每档用同类型的样稿锚定。</dd>
+<dt>标注一件稿实际记什么</dt>
+<dd>文本及场景、原始输入或资料版本、争议片段、维度、严重度、原件证据或读者误解、处置、改句、评审与规程版本。待确认和不适用单列。多人分歧保留初判及裁决理由。</dd>
+<dt>怎样组织一批评测</dt>
+<dd>先给模型和人工相同交付单位及候选预算，打散并隐藏来源。硬错可以自动查再抽核漏判，开放表达由人按场景判断。以工单／剧情线隔离题集，同一原稿的改写仍归同组。</dd>
+<dt>报告怎样写</dt>
+<dd>用“哪类任务、样本数、多少件有何错、严重程度、代表原句、版本变化和未覆盖范围”汇报。长场戏的因果与节奏看整场，单句分数不能替代。修改后先重复旧题检查退化，再用未参与调试的同类异题验证迁移。</dd>
+</dl>
+<p>
+<b>专有名词</b>　评分规程（rubric）／标注校准（calibration）／留出集评测（held-out evaluation）</p>
+<blockquote>“请先圈出导致误读的原句，再判断是必退、可局改，还是两种风格都成立。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L07">第 07 讲</a> <a href="#L14">第 14 讲</a> <a href="#L15">第 15 讲</a> <a href="#L19">第 19 讲</a> <a href="#L20">第 20 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W05" class="workitem">
+<div class="eyebrow">工作 05</div>
+<h3>建设、使用与维护项目语料库</h3>
+<p>要让作者和 AI 借到项目真正采用的写法，也要让审核人能学习退改边界。</p>
+<p class="accept">
+<b>交付与验收</b>　交可检索的样本组、来源与用途、版本沿革及维护人。随机抽一条能从示例还原场景和审核理由，测试专用题未进入生成示例。</p>
+<details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　调取有使用权限的人工稿、AI 原稿、人工改稿、终稿及评语。编辑登记来源，授权审核人确认终稿和用途。</p>
+<ol class="proc">
+<li>
+<b>定义样本单位</b>
+<p>按文本键、工单或场次分组，保留上下文、听者、状态、相邻台词与目标。人工原创、AI 直出、人改 AI、AI 润色人稿分别记。</p>
+</li>
+<li>
+<b>对齐版本和标注</b>
+<p>原稿、候选、改句、终稿用同一组标识串起。标改了哪里、为何改、谁确认、可用于正例还是仅供诊断。待核单独存。</p>
+</li>
+<li>
+<b>去重、分集、投用</b>
+<p>同一剧情线的近似稿避免跨开发与测试；正例按角色／阶段检索，反例连着纠正理由。敏感剧透仅供对应角色或章节使用。</p>
+</li>
+<li>
+<b>持续更新与退出</b>
+<p>每批审定后补入新稿，检查某一角色、作者或 AI 套式是否过度集中；口吻改版下架旧示例，查提示引用，重评受影响样本。</p>
+</li>
+</ol>
+<h4>一组能被重新使用的语料</h4>
+<p>同一工单下把需求、资料版本、各候选、编辑意见与最终采用稿连起来。保留谁写、是否使用 AI、人工改了哪段、为何改、可用于哪些目的。只有终稿时，如实标“修改过程未知”；孤句缺失上下文时先限为线索。反例与理由绑定展示，避免被采作正向样稿。</p>
+<p>
+<b>用前检查</b>　开发示例帮助换写法；回归集收旧错及容易受牵连的已通过题；留出题用于定版后的独立验证。泄漏或被反复查看后，重新分配用途并补新题。维护时对重复、风格失衡、过时角色版本和被撤回的稿分别处置。</p>
+<p>
+<b>专有名词</b>　语料库（corpus）／数据泄漏（data leakage）／样本沿革（data lineage）</p>
+<blockquote>“这条适合当反例；若只留下最终句，下个人就不知道当初为什么改。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L04">第 04 讲</a> <a href="#L06">第 06 讲</a> <a href="#L10">第 10 讲</a> <a href="#L12">第 12 讲</a> <a href="#L14">第 14 讲</a> <a href="#L15">第 15 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W06" class="workitem">
+<div class="eyebrow">工作 06</div>
+<h3>优化知识取用、上下文和提示词</h3>
+<p>稿件常错用版本、遗漏状态或角色同质化。先还原模型实际收到的材料，再决定动哪一层。</p>
+<p class="accept">
+<b>交付与验收</b>　交可复现的原输入与修订版、适用范围、评测记录、责任人和回退版本。维护端能区分资料错、检索错与写法错。</p>
+<p class="ref">查知识原件与索引　<a href="#kb">知识库生命周期</a>　｜　查样例为何被采用　<a href="#corp">语料库</a>
+</p>
+<p class="fieldref">对应资料　<a href="#G03">从原件取得事实</a>　·　<a href="#R01">记录出处与缺项</a></p><details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　需要获准的资料库、实际发送的输入与候选、模型标识、退改证据和预留题；找内容维护人、评审及平台研发。</p>
+<ol class="proc">
+<li>
+<b>定位错误层</b>
+<p>检查正确事实是否存在、能否取回、实际有没有装入、是否被旧示例干扰。若稿件正确而玩家看到错句，交工作 08 排查。</p>
+</li>
+<li>
+<b>设计上下文</b>
+<p>精确事实按键与版本查，风格按人及阶段挑过审近例；按需要组合关键词、语义检索与排序。保留原件、版本和实际送入片段。</p>
+</li>
+<li>
+<b>优化提示</b>
+<p>用自然语言分别写任务、玩家所处状态、写作要求、输出边界和必要示例。先以简单版做基线，按证据一次改一个因素，写明不适用场景。</p>
+</li>
+<li>
+<b>在同条件下复测</b>
+<p>固定资料、模型和可控设置，变更检索时另外记录证据命中；变更提示时单独评成稿。比较旧错、新题、其他已通过类型及人工编辑成本。</p>
+</li>
+</ol>
+<h4>怎样把一个错误定位清楚</h4>
+<dl>
+<dt>库中没有生效条目</dt>
+<dd>找规则责任人补原件或标待核。对未定部分提问或交人工决定。</dd>
+<dt>库里正确，实际输入没有</dt>
+<dd>检查权限、索引同步、版本过滤、召回、排序与截断。比较前 k 条里所需证据是否齐全，必要时把当前状态设为必需材料。</dd>
+<dt>证据正确且送入，稿仍写错</dt>
+<dd>看任务目标是否含糊、示例是否与事实冲突、输出约束是否互相牵制。保持上下文一致，改提示后重复生成并盲评。</dd>
+<dt>文字审定无误，显示错了</dt>
+<dd>查文本键、当前分支、变量和构建版本，交配置与 QA 复验。</dd>
+</dl>
+<h4>可直接用的自然语言提示结构</h4>
+<p class="prompt">为【使用位置／文本类型】写【交付单位】。玩家在【阶段】需要【理解、行动或感受】。<br>当版已确认的事实是【事实与边界】。人物【关系、目的、知情】。<br>请遵守【硬限制】；【已审样例】只供参考它的【具体写作特点】。输出【本次需要的形式】。资料缺失可能改变内容时，标出需要确认的那一项。</p>
+<p>仅填本单需要的部分。没有角色或样例时可直接省略；作者可写普通自然语言。版本、接口角色和日志由工作工具维护。对照时只改一个因素，候选总数、筛稿方式和样本范围一起记。</p>
+<p>
+<b>专有名词</b>　上下文工程（context engineering）／提示词迭代（prompt iteration）／回归测试（regression testing）</p>
+<blockquote>“生效原件已经取到了。我只改对话对象约束，先看对象是否清楚，再核其余条件。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L02">第 02 讲</a> <a href="#L03">第 03 讲</a> <a href="#L07">第 07 讲</a> <a href="#L09">第 09 讲</a> <a href="#L10">第 10 讲</a> <a href="#L11">第 11 讲</a> <a href="#L12">第 12 讲</a> <a href="#L14">第 14 讲</a> <a href="#L22">第 22 讲</a> <a href="#L23">第 23 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W07" class="workitem">
+<div class="eyebrow">工作 07</div>
+<h3>搭建 AI 叙事工作流</h3>
+<p>项目需要多人交接，或者同类工作每次都要靠口头解释。</p>
+<p class="accept">
+<b>交付与验收</b>　交可执行 SOP、交接版本和异常处理路径。接手人能独立做出完整交件，且可找到每一项决定的负责人。</p>
+<p class="fieldref">对应资料　<a href="#C01">跨工种确认</a>　·　<a href="#R02">需求到文本的关联</a></p><details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　先跟真实任务；提需、作者、主笔、配置与 QA 分别说明拿到什么、交去哪里、谁有决定权。</p>
+<ol class="proc">
+<li>
+<b>画现行流程</b>
+<p>记录从创意、找料、提需、制作到使用的实际路径。标出合并、退回、等待和例外。手写、模板和模型候选可走不同支路。</p>
+</li>
+<li>
+<b>规定各交接点</b>
+<p>每一站明确进入条件、必需资料、产生的版本、接手人和是否需要人工放行。设计变更与文字修改分开走。</p>
+</li>
+<li>
+<b>走正常路径及异常路径</b>
+<p>用一张真单串起来，再试来源冲突、缺资料、模型故障和审稿退回。临近交期时明确谁接回人工。</p>
+</li>
+<li>
+<b>换人走一遍</b>
+<p>让另一位使用者从零走同类新单，记必须口头求助的步骤，修正流程说明；下一批再查这些节点。</p>
+</li>
+</ol>
+<p>
+<b>专有名词</b>　工作流（workflow）／人工审定（human-in-the-loop review）</p>
+<blockquote>“这一步谁有权把稿件变成可配置版？资料没定时先退到哪一站？”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L08">第 08 讲</a> <a href="#L09">第 09 讲</a> <a href="#L13">第 13 讲</a> <a href="#L14">第 14 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W08" class="workitem">
+<div class="eyebrow">工作 08</div>
+<h3>配置交付、实机与本地化验收</h3>
+<p>文字审定后，要确认正确的玩家在正确的时点看到正确文本。</p>
+<p class="accept">
+<b>交付与验收</b>　分别记录文字审定、配置接收、各语言或构建实测结论。旧稿能查回，新稿的显示位置和状态匹配。</p>
+<p class="fieldref">对应资料　<a href="#pilot-build">研发包内验收与无包替代</a>　·　<a href="#D07">配置文本条目</a></p><details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　文本键、变量、触发与转换、语言和构建版本；文案配合配置、客户端、演出／音频、QA 与本地化。</p>
+<ol class="proc">
+<li>
+<b>交付审定版本</b>
+<p>附文本键、语言、状态、长度单位、占位符和前后节点。演出稿另交时间线、配音或字幕版本。确认接收方及变更锁定点。</p>
+</li>
+<li>
+<b>逐项验证显示</b>
+<p>用匹配构建与存档走主要分支、失败、重进与边界状态。UI 核最长替换、按钮后果；剧情核演出、语音、字幕和台词衔接。</p>
+</li>
+<li>
+<b>按问题归属返修</b>
+<p>内容错回作者，错挂回配置，变量或状态不同步找实现；翻译长度或称谓找本地化。带截图、操作路径和构建号复现。</p>
+</li>
+<li>
+<b>复验与结案</b>
+<p>实机不可用时用原型或录屏先核可见部分，登记未验分支与接手人。改稿后重走相邻状态。</p>
+</li>
+</ol>
+<p>
+<b>专有名词</b>　文本键（string ID）／本地化质量检查（LQA）／构建（build）</p>
+<blockquote>“这组中文已过审；长语种截断和失败分支还需要在目标构建复验。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L13">第 13 讲</a> <a href="#L14">第 14 讲</a> <a href="#L16">第 16 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W09" class="workitem">
+<div class="eyebrow">工作 09</div>
+<h3>把已验证的步骤做成内部工具</h3>
+<p>重复任务已有使用者与判断标准，可以明确工具接哪一步、怎样验收。</p>
+<p class="accept">
+<b>交付与验收</b>　能演示成功、失败和恢复，审核权限有效，指定用户能独立达到约定终点。是否推广交工作 10 决定。</p>
+<p class="fieldref">对应资料　<a href="#pilot-types">试点范围</a>　·　<a href="#pilot-build">可用的验证环境</a></p><details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　内容同事给真实输入、人工基线和失败例；产品／平台研发确认数据入口、权限、调用与发布方式。</p>
+<ol class="proc">
+<li>
+<b>定一个可观察的用途</b>
+<p>明确谁在何时使用、从什么输入到什么成果。找资料、澄清、推荐、写稿、审稿或校验都可单独起步。</p>
+</li>
+<li>
+<b>先用小原型试走</b>
+<p>用已有表单或文档手动跑通，再约定读取哪些资料、展示什么依据、用户怎样编辑与撤回，设计超时和无结果出口。</p>
+</li>
+<li>
+<b>写验收并接入</b>
+<p>文案给用户故事、样本、质量规程、异常和权限需求；工程接 API、索引、日志、重试与版本。避免重试产生两份生效稿；操作成功要有返回结果。</p>
+</li>
+<li>
+<b>独立试用、发布、维护</b>
+<p>另一位用户做陌生任务，小范围核正确性、人时和失败恢复；指定内容与技术维护人、反馈渠道、升级评测和回退办法。</p>
+</li>
+</ol>
+<h4>从一次人工原型到内部工具</h4>
+<p>策划负责用户任务、真实样本、授权资料、可用／不可用的判据与试用反馈；研发负责数据接口、身份权限、状态保存、调用、成本与故障恢复。双方一起决定索引更新频次、超时怎样重试、审核后的定稿怎样唯一生效，以及回滚后谁复验。</p>
+<p>验收至少实际走一条正常任务，再走源资料失效或模型失败的路径。要能找回人工原稿、看清调用与审批状态、由维护人撤回过期示例。若第二人持续要口头帮助，先修步骤或界面再谈扩大使用。</p>
+<p>
+<b>专有名词</b>　最小可用产品（MVP）／用户验收测试（UAT）／可追溯性（traceability）</p>
+<blockquote>“接口成功返回候选后还差主笔审定。请把这两种状态分别给使用者看。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L08">第 08 讲</a> <a href="#L09">第 09 讲</a> <a href="#L13">第 13 讲</a> <a href="#L17">第 17 讲</a> <a href="#L18">第 18 讲</a> <a href="#L21">第 21 讲</a> <a href="#L23">第 23 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W10" class="workitem">
+<div class="eyebrow">工作 10</div>
+<h3>核算质量、合格产量与团队成本</h3>
+<p>有人问是否值得推广或换模型，先约定比较的交付终点。</p>
+<p class="accept">
+<b>交付与验收</b>　交能复核分母、样本、审核标准与成本口径的对照。前期工具另核找回来源、简报忠实和素材可用性。</p>
+<p class="fieldref">对应资料　<a href="#pilot-check">比较团队人时、质量及分母</a>　·　<a href="#pilot-types">换题与扩大条件</a></p><details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　本版同类型、可比复杂度的新单、现有做法、两边使用的人时与费用；由文案、主笔、项目管理和研发核口径。</p>
+<ol class="proc">
+<li>
+<b>定对照</b>
+<p>明确单位是条、组、场还是已验收任务；尽量配对、交错顺序、同条件盲审。把模板、团队原有工具和多人审稿纳入真实基线。</p>
+</li>
+<li>
+<b>记全部投入</b>
+<p>记录找料、构思、生成、选稿、改稿、复核和必要验收。候选多不等于交付多；区分等待时间、实际人时、一次性建设和维护。</p>
+</li>
+<li>
+<b>同时报质量与成本</b>
+<p>报首次通过件数／首次送审件数、关键硬错及分母。团队总人时或总成本除以最终合格件数。零合格时报告投入与零产出。</p>
+</li>
+<li>
+<b>限定结论</b>
+<p>按类型、作者、版本分组查副作用，明确未覆盖范围。质量达标且同类新题仍合算，再决定扩大、缩小或结束试点。</p>
+</li>
+</ol>
+<h4>不同工具的成功条件</h4>
+<p>资料工具看在主题任务中找回可用原件的比例、时间及维护成本；提需工具看提需人复核后仍有多少关键误解、交接后补问与返工；推荐工具看选中的材料是否确实可用、理由是否有据、获得第一份有用参考花多久。写稿工具同时看合格产量、关键错误和团队人时。先分别报告，再由负责人结合版本风险权衡。</p>
+<p>
+<b>专有名词</b>　配对比较（paired comparison）／单位成本（unit cost）</p>
+<blockquote>“这批节省了挑稿还是把时间转给主笔？我用每份最终合格稿的团队人时算。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L07">第 07 讲</a> <a href="#L08">第 08 讲</a> <a href="#L14">第 14 讲</a> <a href="#L17">第 17 讲</a> <a href="#L19">第 19 讲</a> <a href="#L20">第 20 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W11" class="workitem">
+<div class="eyebrow">工作 11</div>
+<h3>创意资料搜集、分类与入库</h3>
+<p>策划开始构思新内容，参考资料分散，或者后续同事找不回原件。</p>
+<p class="accept">
+<b>交付与验收</b>　一项新需求能查到相关原件与具体片段；相关性、可用性或缺口都有说明。可单独交付主题资料集。</p>
+<details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　策划提供体验目标和创作边界；内部存量、可用的公开来源、图像或录屏由资料维护人核对来源和使用范围。</p>
+<ol class="proc">
+<li>
+<b>形成检索问题</b>
+<p>按创意目的、玩家受众、资料媒介和语言定范围。区分寻找事实、视觉或动作参考、流行表达。</p>
+</li>
+<li>
+<b>找原件并筛材料</b>
+<p>记录作者、位置／时间码、日期、地区、授权与复用边界。整理候选、去重；梗和跨文化材料交运营与本地化核语境。</p>
+</li>
+<li>
+<b>形成资料卡</b>
+<p>以内容对象为单位写简短描述、可借鉴的特征、适用及局限，保留原件；机器建议的标签由维护者复核。</p>
+</li>
+<li>
+<b>试找与维护</b>
+<p>让另一位策划用自然表述复找，记录无结果、错标、失效来源。活动过期或许可变化时失效标记并清理引用。</p>
+</li>
+</ol>
+<p>素材的标签服务具体检索。可从“要表达的体验／人物动作／媒介／地区／是否能在现有资源下实现”起步，给同义词和负例。标签太宽导致候选混杂就拆分；搜同一对象需猜多个词时加别名。每次改分类，先复跑旧查询，再请编辑检查新主题。</p>
+<p>
+<b>专有名词</b>　资料整理（content curation）／分类体系（taxonomy）</p>
+<blockquote>“这段参考适合借动作。我们有原件和使用范围，下个活动还能按这两个特征找回来。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L02">第 02 讲</a> <a href="#L10">第 10 讲</a> <a href="#L15">第 15 讲</a> <a href="#L16">第 16 讲</a> <a href="#L23">第 23 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W12" class="workitem">
+<div class="eyebrow">工作 12</div>
+<h3>把自然语言需求整理为创意简报</h3>
+<p>需求只有感受或方向，多个执行者可能理解成不同体验。</p>
+<p class="accept">
+<b>交付与验收</b>　产物可以停在已确认的简报。验收看交接能否保真、是否凭空写进条件、剩余关键问题能否定位到决定人。</p>
+<details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　保留提需策划原话；玩法、主笔或制作分别确认设计约束、受众、排期与资源边界。</p>
+<ol class="proc">
+<li>
+<b>提取已知和未知</b>
+<p>把原话、目标体验、已有承诺、模型推测与未定项分栏。保留原始版本，避免润色时悄悄增加限制。</p>
+</li>
+<li>
+<b>只追问影响方案的问题</b>
+<p>判断哪项未知会改变玩法、表达或资源投入。给能分辨意图的几个选择，允许提需者自己重述。</p>
+</li>
+<li>
+<b>形成可编辑简报</b>
+<p>写用途、受众、交付物、硬限制、可探索范围和验收人；建议与拍板决定分别标记，请提需者修订确认。</p>
+</li>
+<li>
+<b>试交接并跟踪变更</b>
+<p>另一位作者复述目标与仍待确认事项；发现偏差回查原话。后续改变只更新相关版本，并通知已经使用简报的人。</p>
+</li>
+</ol>
+<p>一份可用简报保留“原话、我理解的目标、已确认条件、尚待决定、负责人、下一步”。区分建议和硬约束。提需人可拒绝模型拟的选项，低风险未知可以带着假设继续讨论，涉及玩法或资源承诺的未知需找有权者确认。</p>
+<p>
+<b>专有名词</b>　需求澄清（requirements elicitation）／创意简报（creative brief）</p>
+<blockquote>“我把你确认的体验目标写下了，预算和演出方式仍待制作决定。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L01">第 01 讲</a> <a href="#L09">第 09 讲</a> <a href="#L12">第 12 讲</a> <a href="#L14">第 14 讲</a> <a href="#L15">第 15 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+<article id="W13" class="workitem">
+<div class="eyebrow">工作 13</div>
+<h3>按创意需求推荐素材并吸收反馈</h3>
+<p>素材已有积累，策划想快速找到可借鉴而且能实现的几个方向。</p>
+<p class="accept">
+<b>交付与验收</b>　候选可回源、差异说得清、策划有依据取舍。若只剩一个或均不合用，解释原因并回到检索或需求澄清。</p>
+<details class="method">
+<summary>展开操作顺序、对接人与判断</summary>
+<div class="inner">
+<p>
+<b>开始时找谁、拿什么</b>　需求简报、检索范围、受众／地区、当前可用资源、素材卡和来源权限；策划决策，编辑及本地化辅助核实。</p>
+<ol class="proc">
+<li>
+<b>把目标变成筛选条件</b>
+<p>区分必须满足的授权、版本、成本等条件，与可以权衡的风格偏好；确认推荐对象是资料、表达还是演出做法。</p>
+</li>
+<li>
+<b>召回、比较、短列</b>
+<p>检索后挑少量可比较且互补的方向，逐项附原件、相关片段、推荐理由、适用边界和实现代价。没有合适项说明缺口。</p>
+</li>
+<li>
+<b>让使用者决定</b>
+<p>记录选用、改用、跳过、缺材料及原因。收藏、实际写入、最终上线分别记。按需求调整下一轮检索。</p>
+</li>
+<li>
+<b>评估和写回</b>
+<p>比较获得第一份可用参考的总时间、相关性和方向多样性。单次资源限制留在本简报；可通用的标签由维护人核准后入库。</p>
+</li>
+</ol>
+<p>每份推荐让人看见“材料具体位置、与本次体验相合的部分、为何适合、受何条件限制、与其他候选有何不同”。用户一句“这个不好”要追到本次方向、资源限制或素材标注错误，再决定改简报、改排序还是修库。不同问题留下不同的维护记录。</p>
+<p>
+<b>专有名词</b>　内容推荐（content-based recommendation）／相关性判断（relevance judgment）</p>
+<blockquote>“这份适合借情绪，那份适合借结构。你跳过的原因会决定我下一轮按什么找。”</blockquote>
+<p>
+<b>相关理论</b>　<span class="links">
+<a href="#L10">第 10 讲</a> <a href="#L14">第 14 讲</a> <a href="#L16">第 16 讲</a> <a href="#L17">第 17 讲</a> <a href="#L23">第 23 讲</a>
+</span>
+</p>
+</div>
+</details>
+</article>
+</section>
+<section id="assets">
+<h2>世界书、角色卡、知识库、语料库怎样各自建立</h2>
+<p>先判断眼前要管理的是世界中成立的事实、人物的创作设计、生效资料的检索，还是写作样本和选稿理由。它们可以存在同一套工具里，但各自的确认人、更新动作和验收题不同。</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th scope="col">资产</th>
+<th scope="col">负责回答</th>
+<th scope="col">能交给下一位使用者的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+<a href="#D01">世界书／设定集</a>
+</th>
+<td>世界怎样运行？规则在何时何地成立，有何例外？</td>
+<td>能回源、带适用范围的设定条目和引用关系。</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="#D02">角色卡</a>
+</th>
+<td>这个人为何这样行动、对谁怎样说、在此阶段知道多少？</td>
+<td>稳定人物设计、阶段记录、本场知情与可校准的异场景样稿。</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="#kb">项目知识库</a>
+</th>
+<td>哪份资料对此问题有权威？本版应取什么？</td>
+<td>可按权限与版本取回的证据，含回到正本的路径。</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="#corp">项目语料库</a>
+</th>
+<td>项目怎样写过？谁改了哪一段，为什么？</td>
+<td>成组的原稿、改稿、定稿、审核理由与允许用途。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="index">
+<a class="node" href="#D01">D01 局部世界设定（世界书条目）</a>
+<a class="node" href="#D02">D02 角色卡、阶段知情记录</a>
+<a class="node" href="#D03">D03 剧情线、章、分场</a>
+<a class="node" href="#D04">D04 任务设计</a>
+<a class="node" href="#D05">D05 玩法状态与状态转换</a>
+<a class="node" href="#D06">D06 剧情／交互节点、触发与分支</a>
+<a class="node" href="#D07">D07 对白或配置文本条目</a>
+</div>
+<article class="design" id="D01">
+<div class="eyebrow">设计资料 D01</div>
+<h3>世界书与世界设定条目</h3>
+<p>先由主笔确定作品的体验基调、世界运行的核心规则与叙事边界。按需要建立地理与空间、历史和时间线、阵营与社会关系、资源与生活方式、称谓及专名；再把会限制创作或玩法的一条条规则做成 D01 条目。</p>
+<p>
+<b>关键判断</b>　每条区分世界客观事实、某群体的说法、角色个人信念、尚待决定的提案。注明地区、时代、势力、例外、玩家何时可以得知、哪版生效。争议回到原设计者与授权主笔；原件无版号记位置、取用日期及待确认人。</p>
+<p>
+<b>验收与维护</b>　请两位作者分别回答同一条规则在两个场景下怎样使用，能指到同一出处、识别例外。变更地区名或时间线时，反查地图、剧情、角色认知、任务、翻译和检索索引。</p>
+<p>
+<b>常用文本入口</b>　<a href="#T08">T08</a>　<a href="#T10">T10</a>　<a href="#T11">T11</a>　<a href="#T17">T17</a>
+</p>
+<details class="">
+<summary>查看原 XMind 的设计字段与关联</summary>
+<div class="inner">
+<ul class="tree">
+<li>关联方式<ul class="tree">
+<li>D01-01 怎样连到稿件<ul class="tree">
+<li>只摘会改变本次写法的规则，由角色、剧情或任务引用同一条。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>设计字段<ul class="tree">
+<li>D01-02 条目名<ul class="tree">
+<li>用本项目可引用的名称记录这条局部事实。</li>
+</ul>
+</li>
+<li>D01-03 地点／时期／活动<ul class="tree">
+<li>限定规则在哪个空间、时期或活动内有效。</li>
+</ul>
+</li>
+<li>D01-04 生效事实<ul class="tree">
+<li>记录这次文案实际用到且有原件支持的规则。</li>
+</ul>
+</li>
+<li>D01-05 例外／失效条件<ul class="tree">
+<li>写明什么情形下改用别的规则。</li>
+</ul>
+</li>
+<li>D01-06 本次引用处<ul class="tree">
+<li>关联用到该事实的角色、场、节点或文本条目。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="design" id="D02">
+<div class="eyebrow">设计资料 D02</div>
+<h3>角色卡与阶段知情</h3>
+<p>先写人物在世界中的身份、欲望、价值取向、害怕失去什么、惯常行动与可能改变的弧线。再写关系对象、关系阶段、语言习惯与分寸。选主笔认可的异场景正例，加一条看似像他却违背动机的反例并说明原因。</p>
+<p>
+<b>关键判断</b>　分三层维护。稳定层是人物核心；阶段层记录关系与立场如何随事件改变；场景层记录本场目的、亲见或听闻的事实、听者、不可透露的信息。世界真相、玩家已知和角色已知分别追到事件或节点。新角色先写设计提案并经主笔确认，任何样句本身都不自动成为人设。</p>
+<p>
+<b>验收与维护</b>　让作者在陌生情境写同一人，再换关系阶段写一轮。主笔核行动动机、对谁说、知道多少、语域是否可区分。新章节只更新受影响阶段和引用，保留能复现旧章的版本。</p>
+<p>
+<b>常用文本入口</b>　<a href="#T01">T01</a>　<a href="#T02">T02</a>　<a href="#T11">T11</a>　<a href="#T13">T13</a>　<a href="#T14">T14</a>
+</p>
+<details class="">
+<summary>查看原 XMind 的设计字段与关联</summary>
+<div class="inner">
+<ul class="tree">
+<li>关联方式<ul class="tree">
+<li>D02-01 怎样连到稿件<ul class="tree">
+<li>稳定口吻记在角色卡；随剧情变化的知情范围，挂在“角色 × 场次或节点 ×路径”上。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>设计字段<ul class="tree">
+<li>D02-02 角色<ul class="tree">
+<li>填项目采用的角色名或其原件位置。</li>
+</ul>
+</li>
+<li>D02-03 身份和诉求<ul class="tree">
+<li>分清人在世界中的身份，以及此刻想得到的结果。</li>
+</ul>
+</li>
+<li>D02-04 对话对象及关系阶段<ul class="tree">
+<li>填写当前听者和双方已到达的关系阶段。</li>
+</ul>
+</li>
+<li>D02-05 稳定口吻<ul class="tree">
+<li>记说话习惯与尺度；用主笔认可的写法校准。</li>
+</ul>
+</li>
+<li>D02-06 已审异题样稿出处<ul class="tree">
+<li>记录样稿来源、版本及适用的关系阶段。</li>
+</ul>
+</li>
+<li>D02-07 场／节点／路径<ul class="tree">
+<li>定位这次知情范围生效的具体情境。</li>
+</ul>
+</li>
+<li>D02-08 角色已经知道什么<ul class="tree">
+<li>按剧情到当前时点逐条登记。</li>
+</ul>
+</li>
+<li>D02-09 从何得知<ul class="tree">
+<li>指出使角色获得这条信息的事件、动作或原件。</li>
+</ul>
+</li>
+<li>D02-10 尚未知或本场不能说什么<ul class="tree">
+<li>显式区分作者真相和角色可说的信息。</li>
+</ul>
+</li>
+<li>D02-11 这一场想达成什么<ul class="tree">
+<li>填角色在本场的行动目的。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="design" id="D03">
+<div class="eyebrow">设计资料 D03</div>
+<h3>剧情线、章与分场</h3>
+<p>从主题和玩家体验倒推场景目标，排因果、前置揭示、人物行动、阻力、转折与离场后的关系变化。</p>
+<p>
+<b>关键判断</b>　把剧情事实、作者选择、玩家从哪个视角看见分开。分支汇合时核合流后每条路径都可能知道什么；演出和资源限制交相应工种确认。</p>
+<p>
+<b>验收与维护</b>　连读前后场，检查每个转折是否有可见的动因、玩家理解是否连贯。改一项揭示时点就复查所有引用与后续分支。</p>
+<p>
+<b>常用文本入口</b>　<a href="#T11">T11</a>　<a href="#T12">T12</a>　<a href="#T14">T14</a>　<a href="#T17">T17</a>
+</p>
+<details class="">
+<summary>查看原 XMind 的设计字段与关联</summary>
+<div class="inner">
+<ul class="tree">
+<li>关联方式<ul class="tree">
+<li>D03-01 怎样连到稿件<ul class="tree">
+<li>剧情线下挂章，章下挂分场；需要时在分场内列节拍（一次动作、反应或决定带来的变化）。一场可对应多个实际播放节点。独立道具简介可以没有章或场。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>设计字段<ul class="tree">
+<li>D03-02 线名／人物主线<ul class="tree">
+<li>给同一条剧情线留可回查的引用。</li>
+</ul>
+</li>
+<li>D03-03 剧情线起点<ul class="tree">
+<li>写角色或关系从何种局面开始。</li>
+</ul>
+</li>
+<li>D03-04 想改变的关系或问题<ul class="tree">
+<li>说明推动整条线的变化。</li>
+</ul>
+</li>
+<li>D03-05 剧情线终点<ul class="tree">
+<li>写这一条线最终抵达什么局面。</li>
+</ul>
+</li>
+<li>D03-06 章名及所属线<ul class="tree">
+<li>关联这章所属的剧情线。</li>
+</ul>
+</li>
+<li>D03-07 本章承接和推进<ul class="tree">
+<li>说明前情、这章移动到了哪里。</li>
+</ul>
+</li>
+<li>D03-08 场名及所属章<ul class="tree">
+<li>给场次留出处，指出所属章节。</li>
+</ul>
+</li>
+<li>D03-09 在场者与场景<ul class="tree">
+<li>列这场出现的人物及发生环境。</li>
+</ul>
+</li>
+<li>D03-10 冲突与节拍<ul class="tree">
+<li>拆出行动、反应或决定带来的变化。</li>
+</ul>
+</li>
+<li>D03-11 场初至场末的变化<ul class="tree">
+<li>核对这场开始和结束时的信息、情绪或关系。</li>
+</ul>
+</li>
+<li>D03-12 本场关联节点<ul class="tree">
+<li>一场可挂多个实际播放节点。</li>
+</ul>
+</li>
+<li>D03-13 分支后续的场次<ul class="tree">
+<li>按分支说明转去哪一场或在哪里汇合。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="design" id="D04">
+<div class="eyebrow">设计资料 D04</div>
+<h3>任务设计</h3>
+<p>从玩家目的拆成接取、推进、完成及可能失败的阶段。逐段写目标动作、条件、反馈、地图／日志／对白的关联。</p>
+<p>
+<b>关键判断</b>　动作、状态变化和奖励发放时点分别核实；策划决定玩法、文案负责使玩家能理解下一步。</p>
+<p>
+<b>验收与维护</b>　从不同进度进入，逐个核文本承诺与实际可操作项。规则更新时定位全部相关显示位置。</p>
+<p>
+<b>常用文本入口</b>　<a href="#T03">T03</a>　<a href="#T04">T04</a>　<a href="#T07">T07</a>　<a href="#T15">T15</a>
+</p>
+<details class="">
+<summary>查看原 XMind 的设计字段与关联</summary>
+<div class="inner">
+<ul class="tree">
+<li>关联方式<ul class="tree">
+<li>D04-01 怎样连到稿件<ul class="tree">
+<li>任务引用对应场次和玩法规则。一张文案需求可覆盖同一任务的几个节点，任务更新也可能分几张需求提。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>设计字段<ul class="tree">
+<li>D04-02 任务名／项目已有标识<ul class="tree">
+<li>沿用已有任务引用；文案工单号另外记。</li>
+</ul>
+</li>
+<li>D04-03 接取条件<ul class="tree">
+<li>写玩家何时、怎样可以接到这件事。</li>
+</ul>
+</li>
+<li>D04-04 任务目标<ul class="tree">
+<li>写玩家要完成的动作与对象。</li>
+</ul>
+</li>
+<li>D04-05 阶段和完成判定<ul class="tree">
+<li>逐阶段填写条件、成功或完成时点。</li>
+</ul>
+</li>
+<li>D04-06 对应剧情场<ul class="tree">
+<li>任务与剧情有交集时关联场次，独立委托按实际情况填写。</li>
+</ul>
+</li>
+<li>D04-07 反馈／奖励依据<ul class="tree">
+<li>写明能承诺哪种反馈或奖励，引用生效规则。</li>
+</ul>
+</li>
+<li>D04-08 关联条目与节点<ul class="tree">
+<li>一单可写多个任务节点；同一游戏任务也可分数次提需。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="design" id="D05">
+<div class="eyebrow">设计资料 D05</div>
+<h3>玩法状态与状态转换</h3>
+<p>从系统原件列出相关状态与变量，记录进入、退出、触发事件及动作成功或失败后的结果。</p>
+<p>
+<b>关键判断</b>　区分视觉表现和结算事实；核重试、取消、重复触发或延迟到账。数值和条件请玩法或实现核准。</p>
+<p>
+<b>验收与维护</b>　用状态表推演正常与边界路径，在原型或构建逐次确认结果；一条状态变化可影响多处文字。</p>
+<p>
+<b>常用文本入口</b>　<a href="#T03">T03</a>　<a href="#T05">T05</a>　<a href="#T07">T07</a>　<a href="#T16">T16</a>　<a href="#T18">T18</a>
+</p>
+<details class="">
+<summary>查看原 XMind 的设计字段与关联</summary>
+<div class="inner">
+<ul class="tree">
+<li>关联方式<ul class="tree">
+<li>D05-01 怎样连到稿件<ul class="tree">
+<li>状态定义页管含义、取值、作用范围和维护者。转换表管“旧值 →发生的事及判定 → 新值”。节点读取与本次相符的值。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>设计字段<ul class="tree">
+<li>D05-02 状态名<ul class="tree">
+<li>用项目确认的状态名称，说明它由哪个系统维护。</li>
+</ul>
+</li>
+<li>D05-03 通俗含义与允许值<ul class="tree">
+<li>描述这个量表示什么，可取哪些值。</li>
+</ul>
+</li>
+<li>D05-04 记录对象及范围<ul class="tree">
+<li>注明针对哪个玩家、委托或世界。</li>
+</ul>
+</li>
+<li>D05-05 初值<ul class="tree">
+<li>记录创建时的值或判定条件。</li>
+</ul>
+</li>
+<li>D05-06 重置／保留条件<ul class="tree">
+<li>核对离开、重进或跨天时怎样处理。</li>
+</ul>
+</li>
+<li>D05-07 实际读取处<ul class="tree">
+<li>指出哪些配置、脚本或节点读取这个状态。</li>
+</ul>
+</li>
+<li>D05-08 转换名<ul class="tree">
+<li>定位是哪一条规则负责改变状态。</li>
+</ul>
+</li>
+<li>D05-09 转换前的值<ul class="tree">
+<li>写出执行前应满足的旧值。</li>
+</ul>
+</li>
+<li>D05-10 事件及发起者<ul class="tree">
+<li>说明发生了什么以及由谁发起。</li>
+</ul>
+</li>
+<li>D05-11 成功判定<ul class="tree">
+<li>写明怎样确认操作成功。</li>
+</ul>
+</li>
+<li>D05-12 执行写入的系统／配置项<ul class="tree">
+<li>向维护人与实现者核对写入位置及生效版本。</li>
+</ul>
+</li>
+<li>D05-13 成功后的值<ul class="tree">
+<li>填成功时要写入的值。</li>
+</ul>
+</li>
+<li>D05-14 失败或重复时的处理<ul class="tree">
+<li>核对失败是否保留原值、重复操作是否仍有效。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="design" id="D06">
+<div class="eyebrow">设计资料 D06</div>
+<h3>剧情／交互节点、触发与分支</h3>
+<p>从场或任务拆出节点和边，写玩家选择、可见前提、对话对象、后继状态、汇合点。</p>
+<p>
+<b>关键判断</b>　区分改世界状态、只改回应、仅换表演三类效果；条件优先级和不可达分支找配置核。</p>
+<p>
+<b>验收与维护</b>　选不同路径实际走到汇合点，对照称呼、已知与日志，避免后场引用玩家未经历的事件。</p>
+<p>
+<b>常用文本入口</b>　<a href="#T02">T02</a>　<a href="#T03">T03</a>　<a href="#T11">T11</a>　<a href="#T12">T12</a>　<a href="#T19">T19</a>
+</p>
+<details class="">
+<summary>查看原 XMind 的设计字段与关联</summary>
+<div class="inner">
+<ul class="tree">
+<li>关联方式<ul class="tree">
+<li>D06-01 怎样连到稿件<ul class="tree">
+<li>节点引用所属任务或分场，列入口条件。分支行记录选择或判定、去向和应执行的效果；需要改变玩法值时引用转换规则。并列分支需确认优先级与无匹配时的表现。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>设计字段<ul class="tree">
+<li>D06-02 节点名／项目已有标识<ul class="tree">
+<li>保留剧情或交互节点的项目引用。</li>
+</ul>
+</li>
+<li>D06-03 所属任务或场<ul class="tree">
+<li>注明它由哪个任务、场次调用。</li>
+</ul>
+</li>
+<li>D06-04 触发事件<ul class="tree">
+<li>写什么动作或事件唤起这次检查。</li>
+</ul>
+</li>
+<li>D06-05 进入条件<ul class="tree">
+<li>填命中节点时必须为真的状态与其他条件。</li>
+</ul>
+</li>
+<li>D06-06 节点反馈目的<ul class="tree">
+<li>玩家应从节点获得什么反馈。</li>
+</ul>
+</li>
+<li>D06-07 分支／选项<ul class="tree">
+<li>逐项列出选择或判定分支。</li>
+</ul>
+</li>
+<li>D06-08 分支条件与优先级<ul class="tree">
+<li>核对同时符合多条时先走哪条。</li>
+</ul>
+</li>
+<li>D06-09 去向<ul class="tree">
+<li>写进入哪个节点、汇合处或离场位置。</li>
+</ul>
+</li>
+<li>D06-10 状态转换引用<ul class="tree">
+<li>指向负责写入的规则，纯回应则写无状态变化。</li>
+</ul>
+</li>
+<li>D06-11 未命中／重复触发<ul class="tree">
+<li>填无匹配、重进或反复触发时的实际表现。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="design" id="D07">
+<div class="eyebrow">设计资料 D07</div>
+<h3>对白与配置文本条目</h3>
+<p>将审定内容绑定文本键、使用位置、说话人与听者、触发、版本和语言；变量与复用位置一起记录。</p>
+<p>
+<b>关键判断</b>　一稿多处显示时逐处核语境。换语言、平台、字幕时长或显示空间时保留对应限制及处理人。</p>
+<p>
+<b>验收与维护</b>　配置同事接收到可导入版本，QA 在目标构建核触发、换行、占位符及前后衔接。更新同步审定版和运行版本。</p>
+<p>
+<b>常用文本入口</b>　<a href="#T04">T04</a>　<a href="#T06">T06</a>　<a href="#T14">T14</a>　<a href="#T15">T15</a>　<a href="#T16">T16</a>
+</p>
+<details class="">
+<summary>查看原 XMind 的设计字段与关联</summary>
+<div class="inner">
+<ul class="tree">
+<li>关联方式<ul class="tree">
+<li>D07-01 怎样连到稿件<ul class="tree">
+<li>一行一种用途，挂节点和分支。气泡、选项文字、日志、失败提示分别落条目。UI 或配置提供字数、占位符和挂载位置，文案保留审定版本。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>设计字段<ul class="tree">
+<li>D07-02 条目名／配置键<ul class="tree">
+<li>无正式键时用原表、工作表、行位与版本定位。</li>
+</ul>
+</li>
+<li>D07-03 对应节点／分支<ul class="tree">
+<li>标注播放或显示的节点及分支。</li>
+</ul>
+</li>
+<li>D07-04 说话人及对象<ul class="tree">
+<li>记录发话者与听者；非对白按适用性填写。</li>
+</ul>
+</li>
+<li>D07-05 显示位置／载体<ul class="tree">
+<li>气泡、选项、日志、失败提示等按各自用途落一条。</li>
+</ul>
+</li>
+<li>D07-06 草稿<ul class="tree">
+<li>保留本条实际编写的草稿与来源。</li>
+</ul>
+</li>
+<li>D07-07 字数算法<ul class="tree">
+<li>明确字数、标点与空白的计算口径。</li>
+</ul>
+</li>
+<li>D07-08 变量／占位符<ul class="tree">
+<li>记录引用的数据、格式及实际代入边界。</li>
+</ul>
+</li>
+<li>D07-09 换行／配音等约束<ul class="tree">
+<li>查屏内空间、断行、配音和时长，按本单适用项填写。</li>
+</ul>
+</li>
+<li>D07-10 审定稿及版本<ul class="tree">
+<li>填获授权审定的文字与对应版本。</li>
+</ul>
+</li>
+<li>D07-11 配置挂载<ul class="tree">
+<li>写最后接入哪份配置、哪个入口。</li>
+</ul>
+</li>
+<li>D07-12 预览与验收记录<ul class="tree">
+<li>留下可复查的预览、反馈和验收结论。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</article>
+<article id="kb">
+<div class="eyebrow">知识管理</div>
+<h3>项目知识库：从正本到可核对的回答</h3>
+<ol class="proc">
+<li>
+<b>从要回答的问题倒推范围</b>
+<p>列出作者经常需要核准的地点、状态、人物关系和剧透边界。每类找一个维护人、一个当前原件和一个能区分版本的查询。先核访问权限。</p>
+</li>
+<li>
+<b>组织条目与关系</b>
+<p>用可独立核准的节点或条款作单位，带上级标题、实体别名、阶段、地区、版本、来源位置及生效条件。把规则、提案、历史版本和风格示例区分开。原件改动有责任人和通知入口。</p>
+</li>
+<li>
+<b>提供合适的查法</b>
+<p>编号、状态和版本按字段查；记不住原话的表达可用语义检索；多跳问题逐条查证。把取回的片段及出处展示给使用者，记录无结果以及哪一步错过了正确原件。</p>
+</li>
+<li>
+<b>用有答案的问题验收</b>
+<p>请作者标注每题应取的原件，覆盖过期版本、同名、跨阶段、无依据和权限不足。分别验“取到了吗”“实际输入有吗”“输出正确使用了吗”。</p>
+</li>
+<li>
+<b>变更、失效和复查</b>
+<p>生效版本变化时更新正本与索引，撤销旧的默认引用并查受影响文本、提示和翻译。回跑原问题和相邻场景；不同授权来源冲突时交有权者裁决。</p>
+</li>
+</ol>
+<p>落实到生成时查 <a href="#W06">工作 06 · 实际上下文与提示词</a>。</p>
+</article>
+<article id="corp">
+<div class="eyebrow">编辑资产</div>
+<h3>项目语料库：从稿件历史到可用示范</h3>
+<p>先确定用途：查文风、提示示范、审稿校准、回归或独立评测。选样、配对、标注、去重与分集、审核、上架、撤回和补例，依次由编辑及审定人处理。写作正例的准入条件是可追溯、语境完整且已获批；反例必须附理由及适用边界。</p>
+<p>同一句话用来说明人物口吻时，可进入语料库；其中出现的地点或奖励条件要另回设计正本核准。作者是否采纳、使用者是否收藏、项目最终是否上线，分别记录。</p>
+<p>
+<a href="#W05">查看语料库的建库、分集与维护步骤</a>　<a href="#W04">查看从修改记录形成评价标准的办法</a>
+</p>
+</article>
+</section>
+<section id="types">
+<h2>六大类 · 19 小类文本的写作与验收</h2>
+<p>按生产方式和验收重点选择大类，再进入具体交付件。六大类及其排列沿用 XMind「AI 生产分类」，T 编号沿用原表。每类先确认本版本是否涉及；同一个活动里的关系回应、道具说明和状态提示可以分别归类。</p>
+<div class="groupindex" aria-label="六大类文本目录"><div class="groupcard"><a href="#type-group-1" class="grouplink">人物说话与关系表达</a><small>3 类文本</small><ul><li><a href="#T01">T01 日常闲聊／场景招呼</a></li><li><a href="#T02">T02 关系互动反应</a></li><li><a href="#T13">T13 信件、私聊、邀请与日记</a></li></ul></div><div class="groupcard"><a href="#type-group-2" class="grouplink">剧情、选择与演出</a><small>3 类文本</small><ul><li><a href="#T11">T11 主支线、角色登场、关系章节</a></li><li><a href="#T12">T12 生活事件选项与分支回应</a></li><li><a href="#T14">T14 过场、配音、字幕与动作提示</a></li></ul></div><div class="groupcard"><a href="#type-group-3" class="grouplink">任务、玩法状态与反馈</a><small>5 类文本</small><ul><li><a href="#T03">T03 委托节点对白</a></li><li><a href="#T04">T04 委托标题、任务日志与追踪</a></li><li><a href="#T05">T05 场景互动与设施反馈</a></li><li><a href="#T07">T07 买卖、经营与订单文案</a></li><li><a href="#T18">T18 战斗、探索挑战或队伍反馈</a></li></ul></div><div class="groupcard"><a href="#type-group-4" class="grouplink">物件、场景与收藏</a><small>3 类文本</small><ul><li><a href="#T06">T06 道具、食谱／制作配方、家具与收藏品说明</a></li><li><a href="#T08">T08 地点、地图与环境叙事</a></li><li><a href="#T09">T09 图鉴、收藏手册与成就</a></li></ul></div><div class="groupcard"><a href="#type-group-5" class="grouplink">节庆信息与玩家进度</a><small>2 类文本</small><ul><li><a href="#T10">T10 日历、节庆预告与节日活动信息</a></li><li><a href="#T17">T17 加载提示、章节梗概和回顾</a></li></ul></div><div class="groupcard"><a href="#type-group-6" class="grouplink">操作引导、界面与权限</a><small>3 类文本</small><ul><li><a href="#T15">T15 新手引导、玩法说明与操作提示</a></li><li><a href="#T16">T16 界面标签、按钮、弹窗、空状态和错误提示</a></li><li><a href="#T19">T19 多人拜访、玩家创作、公开分享</a></li></ul></div></div><article id="common">
+<div class="eyebrow">通用生产流程</div>
+<h3>各类文本共用的六个动作</h3>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th scope="col">动作</th>
+<th scope="col">要完成的判断</th>
+<th scope="col">产物或下一站</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1 接需</th>
+<td>谁在何处读到什么？玩家应理解、操作或感受到什么？</td>
+<td>确定文本单位、约束、时点、验收人。</td>
+</tr>
+<tr>
+<th scope="row">2 取材／补设计</th>
+<td>哪些来自生效原件，哪些是作者要提出并获批的设计？缺失会不会改变含义？</td>
+<td>列出处、责任人、待定项；按 D 编号定位原件。</td>
+</tr>
+<tr>
+<th scope="row">3 创作／生成</th>
+<td>先完成本类关键创作决定，再选手写、规则模板、AI 草拟或检查。</td>
+<td>保存可定位的初稿；比较不同做法时记录候选与实际输入。</td>
+</tr>
+<tr>
+<th scope="row">4 编辑／审定</th>
+<td>判硬错、创作质量与实现限制；找有权者裁决分歧。</td>
+<td>交已审版本、改动理由；不通过回到相应上游。</td>
+</tr>
+<tr>
+<th scope="row">5 交付／实机</th>
+<td>按文本键、状态、语言和构建与配置、QA 交接。</td>
+<td>文字审定、配置接收、玩家端验证分别记。</td>
+</tr>
+<tr>
+<th scope="row">6 反馈／复用</th>
+<td>判断此次问题只影响本单，还是值得入库、改规则或修工具。</td>
+<td>按用途归档正反例；跨类型结论需要分类型取证。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>各站的操作细节可查 <span class="links">
+<a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W08">08 配置交付、实机与本地化验收</a> <a href="#W05">05 建设、使用与维护项目语料库</a>
+</span>。</p>
+</article>
+<section id="type-group-1" class="typegroup" aria-labelledby="type-title-1"><h3 id="type-title-1">人物说话与关系表达</h3><p class="groupcriterion">同一动作下，谁说、对谁说、亲疏和知情程度决定能写什么。对照已审样稿，成组看声线与角色分寸。</p><article class="kind" id="T01">
+<div class="eyebrow">T01　/　人物说话与关系表达</div>
+<h4>日常闲聊／场景招呼</h4>
+<p>走近居民看到一组气泡或听到几句招呼</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D02">D02</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>场景与时段先限定此人能看见什么，再写一池招呼。单句顺口，连续刷出三句也可能全是同一种腔调。</p>
+<p>开稿时核清：谁对谁说、关系与称呼、地点与眼前在做的事、这组话想表现什么、同组条数与长度。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　角色小传、行程说明及同角色过稿</p>
+<p>找谁核对　负责该角色的文案</p>
+<p>条件依赖　按时段、天气、季节换句，或会连续重复时，再查出场配置、复读间隔和轮换规则</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>先给这一组分配不同观察角度，写时保持同一角色的语言尺度。打散顺序连读，删掉只换同义词的重复。</p>
+<p>AI 可尝试的部分　给模型角色过稿、当前场景与已用句，让它分不同观察角度起草，再标出近义重复。作者决定哪几句能进同一个池。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>角色文案成组盲读，查声线、场景错位和重复梗。编辑器或包里连续进出，看同一句出现的频率。</p>
+<p>走查时追问　同一地点重进，玩家会不会连读两条？　实际哪一组句子会同时进池？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省写稿人补池和编辑挑重的时间。比较每组通过稿的写改时长、选稿时长和重复退回数。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T01-01">T01-01 谁对谁说<ul class="tree"><li>写明发话人和听者，分清面对玩家还是自言自语。</li></ul></li><li id="T01-02">T01-02 关系与称呼<ul class="tree"><li>注明此阶段的关系和允许的称呼。</li></ul></li><li id="T01-03">T01-03 地点与眼前在做的事<ul class="tree"><li>记录这一刻能看到的地点、环境和居民行为。</li></ul></li><li id="T01-04">T01-04 这组话想表现什么<ul class="tree"><li>给这一组话选定要表现的人物特征或生活气氛。</li></ul></li><li id="T01-05">T01-05 同组条数与长度<ul class="tree"><li>分别填整组条数和单句可用长度。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T01-06">T01-06 先查哪些原件<ul class="tree"><li>角色小传、行程说明及同角色过稿</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T01-07">T01-07 先找谁核对<ul class="tree"><li>负责该角色的文案</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T01-08">T01-08 适用条件与处理<ul class="tree"><li>按时段、天气、季节换句，或会连续重复时，再查出场配置、复读间隔和轮换规则</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T01-09">T01-09 同一地点重进，玩家会不会连读两条？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T01-10">T01-10 实际哪一组句子会同时进池？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　有周期性补池、过稿和轮换规则时值得试；适合测同一人的表达变化，也能抽几句试地域或节庆笑点。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T02">
+<div class="eyebrow">T02　/　人物说话与关系表达</div>
+<h4>关系互动反应</h4>
+<p>送礼、拜访、邀约后的一组答话</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D02">D02</a>　<a href="#D05">D05</a>　<a href="#D06">D06</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>同一次送礼，角色喜好、关系阶段、礼物是否收下都会改变回应。要有角色卡、阶段样稿和互动结果。</p>
+<p>开稿时核清：互动对象及发起者、动作是否成功、当前关系和知情范围、该角色的态度与表达分寸、需覆盖的不同反应。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　关系设定、偏好表、互动结果配置和分阶段样稿</p>
+<p>找谁核对　关系功能的设计经手人与角色文案</p>
+<p>条件依赖　涉及增减好感或物品消耗时，核对实际结算时点</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>从动作结果和关系阶段写起。先确定被触动、回避或拒绝的理由，再写称呼、潜台词与反馈；切换关系阶段复读。</p>
+<p>AI 可尝试的部分　按角色和阶段取材，给出反应候选。人定潜台词与亲疏分寸，玩法同事核实是否已收礼、扣物或涨好感。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>主笔隐去来源，对照过稿看角色是否串声、过分亲昵或越过知情边界。用新礼物再试；两种存档核对触发。</p>
+<p>走查时追问　拒绝礼物会归还物品吗？　角色能不能当场说出关系变化？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>看角色文案查例句、改称呼和主笔重写的时间；按相同审核终点比较每组达标反应的总人时。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T02-01">T02-01 互动对象及发起者<ul class="tree"><li>指出谁送礼、拜访或邀约，谁回应。</li></ul></li><li id="T02-02">T02-02 动作是否成功<ul class="tree"><li>写明系统已确认收到、拒绝还是未生效。</li></ul></li><li id="T02-03">T02-03 当前关系和知情范围<ul class="tree"><li>分开记关系进度与此刻角色知道的事。</li></ul></li><li id="T02-04">T02-04 该角色的态度与表达分寸<ul class="tree"><li>用本人手写或审过的例句校准接纳、敷衍或拒绝的分寸。</li></ul></li><li id="T02-05">T02-05 需覆盖的不同反应<ul class="tree"><li>列出本次需要写到的每一种反应。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T02-06">T02-06 先查哪些原件<ul class="tree"><li>关系设定、偏好表、互动结果配置和分阶段样稿</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T02-07">T02-07 先找谁核对<ul class="tree"><li>关系功能的设计经手人与角色文案</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T02-08">T02-08 适用条件与处理<ul class="tree"><li>涉及增减好感或物品消耗时，核对实际结算时点</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T02-09">T02-09 拒绝礼物会归还物品吗？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T02-10">T02-10 角色能不能当场说出关系变化？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　作为角色卡主试点的优先候选。送同一件物品，只换关系阶段，就能看出输入里的角色资料有没有真正影响输出。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T13">
+<div class="eyebrow">T13　/　人物说话与关系表达</div>
+<h4>信件、私聊、邀请与日记</h4>
+<p>延迟送达或可反复阅读的一则消息</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D02">D02</a>　<a href="#D03">D03</a>　<a href="#D05">D05</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>消息写下、发送、读到常是三个时点。同一封信可能在关系改变后重读，附件和邀请也可能已过期。</p>
+<p>开稿时核清：发件人与收件人／记录者、写下及实际收到的时点、双方各自知道什么、能回复或回看的范围。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　通讯／邮件触发配置、前后一场和关系进度</p>
+<p>找谁核对　相关文案和通讯功能维护人</p>
+<p>条件依赖　含附件或过期时间时另核发放、领取与补发规则</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>区分写下、送达、打开和回看四个时点。核当时说话人的知情、晚读称谓和附件状态，避免一条永久消息误指“现在”。</p>
+<p>AI 可尝试的部分　提供发信人、写信时所知和最晚阅读情形，让模型拟信或改相对日期。作者决定潜台词和保留的私密信息。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>角色文案分别以当天、晚几天和回看旧信的视角读；通讯同事核触发、附件与是否仍可回应。</p>
+<p>走查时追问　玩家晚几天打开，文中“今天”“我在门口”等说法还成立吗？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省文案查前情、调整角色语气与补过期措辞的时间。记每封过审信的改写时长和时序错误。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T13-01">T13-01 发件人与收件人／记录者<ul class="tree"><li>写明谁写、给谁，或由谁记录这段日记。</li></ul></li><li id="T13-02">T13-02 写下及实际收到的时点<ul class="tree"><li>区分写下、投递和玩家实际读到的时点。</li></ul></li><li id="T13-03">T13-03 双方各自知道什么<ul class="tree"><li>分别填写发送方和接收方当时已知的事实。</li></ul></li><li id="T13-04">T13-04 能回复或回看的范围<ul class="tree"><li>确认回复、回看和过期的可用范围。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T13-05">T13-05 先查哪些原件<ul class="tree"><li>通讯／邮件触发配置、前后一场和关系进度</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T13-06">T13-06 先找谁核对<ul class="tree"><li>相关文案和通讯功能维护人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T13-07">T13-07 适用条件与处理<ul class="tree"><li>含附件或过期时间时另核发放、领取与补发规则</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T13-08">T13-08 玩家晚几天打开，文中“今天”“我在门口”等说法还成立吗？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　适合有稳定通讯设定的项目，验证长一点的角色声音、延迟阅读和前情约束；可作为 T02 的替代。</p>
+</div>
+</details>
+</article>
+</section><section id="type-group-2" class="typegroup" aria-labelledby="type-title-2"><h3 id="type-title-2">剧情、选择与演出</h3><p class="groupcriterion">按整场或整条分支交付。前因后果、后续状态、镜头和时间线可能推翻一句单看很好的对白。</p><article class="kind" id="T11">
+<div class="eyebrow">T11　/　剧情、选择与演出</div>
+<h4>主支线、角色登场、关系章节</h4>
+<p>玩家连续阅读的一场戏</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D01">D01</a>　<a href="#D02">D02</a>　<a href="#D03">D03</a>　<a href="#D06">D06</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>交付单位是一场或一章戏。需前后场、行动动机、关系变化、玩家视角和演出条件。局部好句可能破坏整场推进。</p>
+<p>开稿时核清：主题与玩家体验目标、章和场的前因后果、起止关系、出场人物与各自知情边界、本场行动和转折。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　剧情大纲、前后场、角色设定及已审连贯片段</p>
+<p>找谁核对　该线负责文案与项目授权审定人</p>
+<p>条件依赖　人先定主题，人和 AI 可共拟大纲，再由 AI按确认的大纲细化分场与节拍，文案核准后写正文</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>先定分场目的、起止关系和信息揭示，再写行动—反应—转折。用玩家视角走一遍，前后场连读，必要时与演出合看。</p>
+<p>AI 可尝试的部分　作者定场景目的和转折。AI 可核前情、给局部反应备选、标知情冲突；作者负责整场节奏、取舍和重写。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>主笔连读前后场，看角色改变决定的理由是否成立、玩家何时得知信息。有预演时再看停顿和操作是否打断情绪。</p>
+<p>走查时追问　哪一步由我提设计、哪一步要先过稿？　若有强制演出或交互选择，谁与我一起定？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省翻前章和跨场校对的时间。比较每场查证、编辑和主笔重写人时，记被保留的建议及漏掉的矛盾。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T11-01">T11-01 主题与玩家体验目标<ul class="tree"><li>用一句话写主题以及本场想让玩家感到什么。</li></ul></li><li id="T11-02">T11-02 章和场的前因后果<ul class="tree"><li>记上场已发生的事和本场必须交给下场的信息。</li></ul></li><li id="T11-03">T11-03 起止关系<ul class="tree"><li>分别写场初和场末的人物关系。</li></ul></li><li id="T11-04">T11-04 出场人物与各自知情边界<ul class="tree"><li>逐人记录在场条件、已知事实和不可透露的信息。</li></ul></li><li id="T11-05">T11-05 本场行动和转折<ul class="tree"><li>写出推动这一场发生变化的动作或节拍。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T11-06">T11-06 先查哪些原件<ul class="tree"><li>剧情大纲、前后场、角色设定及已审连贯片段</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T11-07">T11-07 先找谁核对<ul class="tree"><li>该线负责文案与项目授权审定人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T11-08">T11-08 适用条件与处理<ul class="tree"><li>人先定主题，人和 AI 可共拟大纲，再由 AI 按确认的大纲细化分场与节拍，文案核准后写正文</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T11-09">T11-09 哪一步由我提设计、哪一步要先过稿？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T11-10">T11-10 若有强制演出或交互选择，谁与我一起定？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　主要返工若在长线因果、人物弧线，可抽已审分场做诊断。初次稳定交付宜先缩到一场，避免整章返工。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T12">
+<div class="eyebrow">T12　/　剧情、选择与演出</div>
+<h4>生活事件选项与分支回应</h4>
+<p>偶遇求助时的一组选项及各自后文</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D02">D02</a>　<a href="#D03">D03</a>　<a href="#D05">D05</a>　<a href="#D06">D06</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>一组选项要对应玩家意图、后续回应、状态写入和汇合点。选项语气很重、结果很轻，玩家会觉得选择失真。</p>
+<p>开稿时核清：选择前已知信息、每个选项的意图、对应回应、各选项是否写入状态和写入时点、再汇合或离场位置。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　事件案、分支图或脚本</p>
+<p>找谁核对　事件设计与配置经手人</p>
+<p>条件依赖　只换一句回应时记录“回应后汇合”；如改变关系、路线或奖励，另核对应字段</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>把每个选择的可见含义、实际效果、即时回应和合流位置对齐。玩家对选项的预期应有反馈；逐支复查后续引用。</p>
+<p>AI 可尝试的部分　让模型展开分支表，按同一角色写各回应并列出未覆盖路径；设计者决定实际后果和写回时点。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>事件策划沿每个选项走到汇合处，再试拒绝或退出。核对台词许诺、配置结果和后续记忆是否一致。</p>
+<p>走查时追问　哪个选项只改变语气？　拒绝、超时或退出后，任务还能不能接？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省分支铺稿和漏路排查的时间。按事件记缺失回应、误写后果和回归测试人时。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T12-01">T12-01 选择前已知信息<ul class="tree"><li>确认玩家作选择前确实已看到什么。</li></ul></li><li id="T12-02">T12-02 每个选项的意图<ul class="tree"><li>写出每个选项表达的态度或目的。</li></ul></li><li id="T12-03">T12-03 对应回应<ul class="tree"><li>逐项对应角色回应或当场反馈。</li></ul></li><li id="T12-04">T12-04 各选项是否写入状态和写入时点<ul class="tree"><li>区分只变化语气的选择与实际写入数值的选择。</li></ul></li><li id="T12-05">T12-05 再汇合或离场位置<ul class="tree"><li>记录各分支到哪里汇合、离场或转去下一节点。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T12-06">T12-06 先查哪些原件<ul class="tree"><li>事件案、分支图或脚本</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T12-07">T12-07 先找谁核对<ul class="tree"><li>事件设计与配置经手人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T12-08">T12-08 适用条件与处理<ul class="tree"><li>只换一句回应时记录“回应后汇合”</li></ul></li><li id="T12-09">T12-09 适用条件与处理（2）<ul class="tree"><li>如改变关系、路线或奖励，另核对应字段</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T12-10">T12-10 哪个选项只改变语气？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T12-11">T12-11 拒绝、超时或退出后，任务还能不能接？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　有已确定的事件分支图时，适合测路径覆盖和选项兑现。对还在争论后果的事件，先让设计者定结果。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T14">
+<div class="eyebrow">T14　/　剧情、选择与演出</div>
+<h4>过场、配音、字幕与动作提示</h4>
+<p>有演出时交一段脚本或录音文本</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D02">D02</a>　<a href="#D03">D03</a>　<a href="#D06">D06</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>过场文字与台词、镜头、动作、录音和字幕时码绑定。晚改一个词可能影响录音或演出返工。</p>
+<p>开稿时核清：台词与说话人、配音与屏幕字幕是否同稿、镜头／动作起落点、可用时长及停顿。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　当前分镜、演出时间线、角色动作和配音表</p>
+<p>找谁核对　演出、美术或动画、音频经手人</p>
+<p>条件依赖　已有录音时核替换窗口，需口型同步或跨语言配音时再查时码和字音限制</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>按镜头和动作节拍写，标清说话人、停顿和字幕时长。配音锁定后与音频、动画核替换成本；在预演或构建里看节奏。</p>
+<p>AI 可尝试的部分　按已定语义和可用时长给短版备选，辅助拆字幕行、对照台本；作者与演出人员决定停顿、重音和动作衔接。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>演出和音频同事在样片或时间线上听读，再看包里是否切镜吞字、字幕晚出；保留信息量和表演意图。</p>
+<p>走查时追问　是否已锁动作或录音？　画面停多久、声音从哪一拍开始？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省压字、分行和对版时间。记录每段对时轮数、改后重录或重切成本，防止把工时转给演出。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T14-01">T14-01 台词与说话人<ul class="tree"><li>按实际出声顺序列台词与说话角色。</li></ul></li><li id="T14-02">T14-02 配音与屏幕字幕是否同稿<ul class="tree"><li>核对口播与屏显是否共用文字。</li></ul></li><li id="T14-03">T14-03 镜头／动作起落点<ul class="tree"><li>标出对应镜头、动作或字幕出现和结束的位置。</li></ul></li><li id="T14-04">T14-04 可用时长及停顿<ul class="tree"><li>查每段时长、可停顿处及其表演要求。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T14-05">T14-05 先查哪些原件<ul class="tree"><li>当前分镜、演出时间线、角色动作和配音表</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T14-06">T14-06 先找谁核对<ul class="tree"><li>演出、美术或动画、音频经手人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T14-07">T14-07 适用条件与处理<ul class="tree"><li>已有录音时核替换窗口，需口型同步或跨语言配音时再查时码和字音限制</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T14-08">T14-08 是否已锁动作或录音？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T14-09">T14-09 画面停多久、声音从哪一拍开始？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　已有分镜或样片时值得试压缩与对时；音画条件未定时只验证纸面稿，锁音后的改动先问负责人。</p>
+</div>
+</details>
+</article>
+</section><section id="type-group-3" class="typegroup" aria-labelledby="type-title-3"><h3 id="type-title-3">任务、玩法状态与反馈</h3><p class="groupcriterion">先逐项确定玩家当下能做什么、系统已经做了什么，再写怎样说。需核当前配置及触发顺序。</p><article class="kind" id="T03">
+<div class="eyebrow">T03　/　任务、玩法状态与反馈</div>
+<h4>委托节点对白</h4>
+<p>接取、催办、交付前或交付后的一条气泡／一段对话</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D02">D02</a>　<a href="#D04">D04</a>　<a href="#D05">D05</a>　<a href="#D06">D06</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>一句催办既有角色声音又携带任务事实。取齐、交付、领奖可能是三个节点，必须查任务配置与角色所知。</p>
+<p>开稿时核清：当前委托与节点、眼下已完成的动作、仍未发生的动作、下一步允许的操作和地点、说话人知道什么。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　委托策划案、状态转换或任务配置、对应界面和已审样稿</p>
+<p>找谁核对　委托规则维护人与负责文案</p>
+<p>条件依赖　涉及扣物、发奖或回执时，拿实际触发和发放条件逐项核对</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>逐节点写角色所知与玩家下一步。区分未开始、已收集、已交付、可领取等实际存在的阶段，与任务日志并排核动作和时态。</p>
+<p>AI 可尝试的部分　按节点列出已发生、待发生及允许的下一步，再起草。缺交付地点时让模型标缺项，由策划补决定。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>任务策划逐节点核动作、地点、时点，主笔看角色口吻；在预览或包中依次操作，查是否提前发奖或仍在催办。</p>
+<p>走查时追问　收集齐、交给谁、完成交付和可领奖，项目中分别如何判断？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省逐节点铺稿和改版追改的时间；对比一条委托从起草到过审的人时、状态错稿与漏改数。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T03-01">T03-01 当前委托与节点<ul class="tree"><li>定位这个委托所处的交互节点。</li></ul></li><li id="T03-02">T03-02 眼下已完成的动作<ul class="tree"><li>记录此节点之前已经成功的动作。</li></ul></li><li id="T03-03">T03-03 仍未发生的动作<ul class="tree"><li>列出尚未发生、台词不能提前当真的事。</li></ul></li><li id="T03-04">T03-04 下一步允许的操作和地点<ul class="tree"><li>写清玩家接下来能做的动作，以及实际去哪里。</li></ul></li><li id="T03-05">T03-05 说话人知道什么<ul class="tree"><li>核实说话人在此刻能获知哪些任务事实。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T03-06">T03-06 先查哪些原件<ul class="tree"><li>委托策划案、状态转换或任务配置、对应界面和已审样稿</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T03-07">T03-07 先找谁核对<ul class="tree"><li>委托规则维护人与负责文案</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T03-08">T03-08 适用条件与处理<ul class="tree"><li>涉及扣物、发奖或回执时，拿实际触发和发放条件逐项核对</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T03-09">T03-09 收集齐、交给谁、完成交付和可领奖，项目中分别如何判断？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　若近期在做委托，可替代 T02 当主线。适合测角色语气和玩法事实同时成立，比单测闲聊多一层状态约束。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T04">
+<div class="eyebrow">T04　/　任务、玩法状态与反馈</div>
+<h4>委托标题、任务日志与追踪</h4>
+<p>玩家离开对话后仍能查的一条目标或阶段摘要</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D04">D04</a>　<a href="#D05">D05</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>同一委托可有吸引人的标题、长期留存的日志和窄栏追踪。三处依赖同一目标表，却有不同长度和剧透边界。</p>
+<p>开稿时核清：展示栏位、当前目标动作、对象与地点、进度如何算、完成后切换到哪项。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　任务目标表、地图标记或追踪界面</p>
+<p>找谁核对　任务配置经手人与界面设计</p>
+<p>条件依赖　显示数字时核对变量名、单位和一项真实替换预览</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>按栏位写目标动词、对象、地点与进度。关闭对白，单看日志尝试导航；任务推进、取消或重进时核切换。</p>
+<p>AI 可尝试的部分　从核准的动作、对象和地点生成各栏位草稿，列出改目标会影响的文案；进度变量和地图名称从配置取值。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>文案与任务策划对照三个栏位；换地点、改数量后检查漏改，用最长地名预览追踪栏是否看得全。</p>
+<p>走查时追问　日志是否长期保留？　哪些名字、奖励或下一幕信息此时不能揭晓？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省同一需求多处改写和对表的时间。比较每次改目标的总改动人时、遗漏栏位和退回轮数。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T04-01">T04-01 展示栏位<ul class="tree"><li>确认出现在标题、追踪栏还是日志正文。</li></ul></li><li id="T04-02">T04-02 当前目标动作<ul class="tree"><li>写出当前要求玩家做的动作。</li></ul></li><li id="T04-03">T04-03 对象与地点<ul class="tree"><li>填交互对象和实际可去的位置。</li></ul></li><li id="T04-04">T04-04 进度如何算<ul class="tree"><li>确认按什么单位、何时更新进度。</li></ul></li><li id="T04-05">T04-05 完成后切换到哪项<ul class="tree"><li>写明该目标达成后替换成哪一条文字。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T04-06">T04-06 先查哪些原件<ul class="tree"><li>任务目标表、地图标记或追踪界面</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T04-07">T04-07 先找谁核对<ul class="tree"><li>任务配置经手人与界面设计</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T04-08">T04-08 适用条件与处理<ul class="tree"><li>显示数字时核对变量名、单位和一项真实替换预览</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T04-09">T04-09 日志是否长期保留？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T04-10">T04-10 哪些名字、奖励或下一幕信息此时不能揭晓？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　版本中任务常改目标时值得选。可以检验模型能否把同一事实压缩成不同栏位，标题另可抽样测创意。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T05">
+<div class="eyebrow">T05　/　任务、玩法状态与反馈</div>
+<h4>场景互动与设施反馈</h4>
+<p>地块、灶台、工坊、房屋家具等被点按后的提示</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D04">D04</a>　<a href="#D05">D05</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>同一台设施点一下，可能是材料不足、已开工或尚在等待。先看状态和画面已有反馈，再决定是否需要文字。</p>
+<p>开稿时核清：交互对象、玩家操作、当前可用状态、成功结果／失败原因、能否补救和下一步。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　物件／设施交互设计、流程原型、场景图或测试画面</p>
+<p>找谁核对　对应玩法负责人</p>
+<p>条件依赖　涉及成长、制作、装修、养成时才加时长、材料、摆放限制或照料状态；表现已足够传意时可只交一条必要提示</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>按“当前状态—玩家动作—结果或补救”写反馈。对照动画和资源变化，删掉屏幕已说清的信息。</p>
+<p>AI 可尝试的部分　给定设施状态、真实失败原因和允许操作，AI 提出提示及漏掉的状态。设计者决定哪些反馈让动画或图标承担。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>玩法与测试跑可用、忙碌和资源不足等状态；提示要对应本次原因，建议的下一步确实可做。</p>
+<p>走查时追问　哪条是尚不能操作，哪条是操作已受理但要等待？　画面上已经能看见什么？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省设计与文案来回解释失败原因、测试反复报同一问题的时间。看每组状态的漏项和修订人时。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T05-01">T05-01 交互对象<ul class="tree"><li>写明地块、灶台、工坊、家具或其他实际被操作的对象。</li></ul></li><li id="T05-02">T05-02 玩家操作<ul class="tree"><li>记实际点按或执行的动作。</li></ul></li><li id="T05-03">T05-03 当前可用状态<ul class="tree"><li>查可用、锁定、等待等本版确有的状态。</li></ul></li><li id="T05-04">T05-04 成功结果／失败原因<ul class="tree"><li>分别填成功后发生什么、失败由什么造成。</li></ul></li><li id="T05-05">T05-05 能否补救和下一步<ul class="tree"><li>填是否可重试、需等待或换一种操作。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T05-06">T05-06 先查哪些原件<ul class="tree"><li>物件／设施交互设计、流程原型、场景图或测试画面</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T05-07">T05-07 先找谁核对<ul class="tree"><li>对应玩法负责人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T05-08">T05-08 适用条件与处理<ul class="tree"><li>涉及成长、制作、装修、养成时才加时长、材料、摆放限制或照料状态</li></ul></li><li id="T05-09">T05-09 适用条件与处理（2）<ul class="tree"><li>表现已足够传意时可只交一条必要提示</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T05-10">T05-10 哪条是尚不能操作，哪条是操作已受理但要等待？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T05-11">T05-11 画面上已经能看见什么？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　若设施经常出现“玩家看不懂下一步”，适合测状态归因和简短补救提示。完全可枚举的反馈可从模板起步。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T07">
+<div class="eyebrow">T07　/　任务、玩法状态与反馈</div>
+<h4>买卖、经营与订单文案</h4>
+<p>商店确认框、顾客订单、经营结算的一组文本</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D04">D04</a>　<a href="#D05">D05</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>浏览、下单、付款、交货和结算各有主体与结果。需核订单状态、货币、库存和取消规则。</p>
+<p>开稿时核清：买卖双方／请求对象、本次交易内容、数量与支付对象、订单阶段、成交／取消／不足时的结果。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　商品／订单配置、交易与结算设计、当前界面</p>
+<p>找谁核对　经营玩法维护人</p>
+<p>条件依赖　实际有货币、限购、过期或折扣时核对对应规则；涉及真实付费或平台文案时找产品指定的审核人</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>先列下单、支付、取消、资源不足与结算等本版实际状态。确认交易双方、数量和支付时点；逐步核文字与账目。</p>
+<p>AI 可尝试的部分　让模型对照状态表找歧义、漏分支，给说明草稿。金额、数量与结算结果走字段或固定模板。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>经营策划与测试逐步核对扣除和到账时点，分别走取消、余额不足、超时；出现错误承诺就退回。</p>
+<p>走查时追问　下单、付款、交货、结算是否分开？　文案何时可以写“到账”？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省产品与测试逐状态核稿的时间。比较每轮漏项、交易结果误述、复核和回改人时。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T07-01">T07-01 买卖双方／请求对象<ul class="tree"><li>填订单、买卖或结算的实际双方。</li></ul></li><li id="T07-02">T07-02 本次交易内容<ul class="tree"><li>写清商品、服务或订单目标。</li></ul></li><li id="T07-03">T07-03 数量与支付对象<ul class="tree"><li>核对数量、计价单位和付款对象。</li></ul></li><li id="T07-04">T07-04 订单阶段<ul class="tree"><li>区分待下单、已支付、待交货等实际存在的阶段。</li></ul></li><li id="T07-05">T07-05 成交／取消／不足时的结果<ul class="tree"><li>分别确认成交、取消、资源不足时发生什么。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T07-06">T07-06 先查哪些原件<ul class="tree"><li>商品／订单配置、交易与结算设计、当前界面</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T07-07">T07-07 先找谁核对<ul class="tree"><li>经营玩法维护人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T07-08">T07-08 适用条件与处理<ul class="tree"><li>实际有货币、限购、过期或折扣时核对对应规则</li></ul></li><li id="T07-09">T07-09 适用条件与处理（2）<ul class="tree"><li>涉及真实付费或平台文案时找产品指定的审核人</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T07-10">T07-10 下单、付款、交货、结算是否分开？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T07-11">T07-11 文案何时可以写“到账”？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　适合反复出现的确认与异常提示；牵涉付费、扣费和限购的文字应由指定责任人审定。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T18">
+<div class="eyebrow">T18　/　任务、玩法状态与反馈</div>
+<h4>战斗、探索挑战或队伍反馈</h4>
+<p>仅在本版有对应玩法时，交战斗喊话、失败原因或关卡指令</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D02">D02</a>　<a href="#D05">D05</a>　<a href="#D06">D06</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>喊话、挑战提示和队伍反馈有严格时机。需事件优先级、可用动作、声道和屏幕空间；使用前先核是否有该玩法。</p>
+<p>开稿时核清：触发事件、对象、可操作的应对、结算状态、需要配音或屏幕提示的位置。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　该玩法案、结算／语音触发配置和实机录像</p>
+<p>找谁核对　玩法、动作、音频及测试经手人</p>
+<p>条件依赖　无该玩法时整行填不适用</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>有该玩法时按事件优先级和打断规则写。指令、失败解释与气氛喊话分别判断；在动作和音频叠加时核能否及时理解。</p>
+<p>AI 可尝试的部分　按已确认事件拟简短提示或角色喊话变体，整理并发事件候选；玩法与音频决定播放顺序和打断规则。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>测试用并发、失败、重新进入等状态检查过期提示和互相抢声；喊话是否能听清、动作是否来得及由实机判。</p>
+<p>走查时追问　多个事件同时触发，哪句优先？　“失败”会消耗哪些资源？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省关卡组制作语句变体和测试列组合的时间。记录无效提示、抢声、补稿和回归时长。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T18-01">T18-01 触发事件<ul class="tree"><li>核实实际触发的战斗或挑战事件。</li></ul></li><li id="T18-02">T18-02 对象<ul class="tree"><li>填角色、队伍、敌人或机制对象。</li></ul></li><li id="T18-03">T18-03 可操作的应对<ul class="tree"><li>只写玩家当下能采取的应对。</li></ul></li><li id="T18-04">T18-04 结算状态<ul class="tree"><li>确认胜负、消耗、奖励等已实际结算到哪一步。</li></ul></li><li id="T18-05">T18-05 需要配音或屏幕提示的位置<ul class="tree"><li>注明声音或提示出现的场合、位置和资源限制。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T18-06">T18-06 先查哪些原件<ul class="tree"><li>该玩法案、结算／语音触发配置和实机录像</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T18-07">T18-07 先找谁核对<ul class="tree"><li>玩法、动作、音频及测试经手人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T18-08">T18-08 适用条件与处理<ul class="tree"><li>无该玩法时整行填不适用</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T18-09">T18-09 多个事件同时触发，哪句优先？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T18-10">T18-10 “失败”会消耗哪些资源？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　同一挑战可重复测试时，适合测短句的对象和时效。没有对应系统就从当前试点移除。</p>
+</div>
+</details>
+</article>
+</section><section id="type-group-4" class="typegroup" aria-labelledby="type-title-4"><h3 id="type-title-4">物件、场景与收藏</h3><p class="groupcriterion">先核对象事实与可揭露的信息，再写命名或风味。幽默可以来自物件特点、场景反差或玩家刚完成的动作。</p><article class="kind" id="T06">
+<div class="eyebrow">T06　/　物件、场景与收藏</div>
+<h4>道具、食谱／制作配方、家具与收藏品说明</h4>
+<p>背包或详情页的一组字段</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D01">D01</a>　<a href="#D05">D05</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>一个物件常有固定名称、配置属性和一句风味描述。先分清哪些由字段显示，哪些允许文案自由发挥。</p>
+<p>开稿时核清：对象正式名及类别、功能说明／风味描述分别占哪栏、玩家在本阶段能知道的来源或用法、视觉可确认的特征。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　对象表、配方或效果配置、物件图和术语表</p>
+<p>找谁核对　物品设计与美术资源经手人</p>
+<p>条件依赖　涉及材料、概率、食用效果、摆放条件时引用当前配置；会变的数值由相应字段填入</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>分功能事实和风味表达。先核配置、材料、解锁时点和物件图，再写可见特征与趣味；避免把修辞读成功能承诺。</p>
+<p>AI 可尝试的部分　提供物件图或确认细节、语气样例和篇幅，让模型从不同角度给少量候选。效果、材料和数量引用配置字段。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>主笔盲选人工与辅助稿，要求指出哪一句的笑点来自物件、哪句可套给任何东西；物品设计核对是否暗示虚假功能。</p>
+<p>走查时追问　哪些信息界面已有独立数值栏？　未解锁对象能透露到什么程度？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省作者找角度的时间，也可能增加挑废稿的时间。记每条可采用短句的构思、挑选、重写和复审总时长。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T06-01">T06-01 对象正式名及类别<ul class="tree"><li>填项目已采用的对象名称及分类。</li></ul></li><li id="T06-02">T06-02 功能说明／风味描述分别占哪栏<ul class="tree"><li>确认机制说明和风味文字分别放哪个栏位。</li></ul></li><li id="T06-03">T06-03 玩家在本阶段能知道的来源或用法<ul class="tree"><li>列出当前进度可透露的获得方式、用途或材料。</li></ul></li><li id="T06-04">T06-04 视觉可确认的特征<ul class="tree"><li>按当前资源写可见特征；指明对应图片或预览。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T06-05">T06-05 先查哪些原件<ul class="tree"><li>对象表、配方或效果配置、物件图和术语表</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T06-06">T06-06 先找谁核对<ul class="tree"><li>物品设计与美术资源经手人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T06-07">T06-07 适用条件与处理<ul class="tree"><li>涉及材料、概率、食用效果、摆放条件时引用当前配置</li></ul></li><li id="T06-08">T06-08 适用条件与处理（2）<ul class="tree"><li>会变的数值由相应字段填入</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T06-09">T06-09 哪些信息界面已有独立数值栏？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T06-10">T06-10 未解锁对象能透露到什么程度？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　若物件自带可见特点，且项目确实要轻喜剧风格，适合从这里抽一组有梗短句。事实与创意可以分开评。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T08">
+<div class="eyebrow">T08　/　物件、场景与收藏</div>
+<h4>地点、地图与环境叙事</h4>
+<p>地图标记、招牌、可调查物的一条名称或发现描述</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D01">D01</a>　<a href="#D03">D03</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>地图标记、场景招牌、调查物描述围绕同一地点。文字要能在场景中找到依据，并遵守当前揭露范围。</p>
+<p>开稿时核清：地点／物件正式名、在场景中的朝向或位置、玩家看见的细节、可揭露的背景层次、发现后是否留记录。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　场景设定、地图标记表、可交互物件清单和美术图</p>
+<p>找谁核对　场景设计、相关美术及叙事文案</p>
+<p>条件依赖　涉及路线引导、解锁位置或线索时查实际可达路径</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>统一正名和别名，沿玩家行进路径组织可见线索。把场景能看见的与何时才揭晓的分开，核地图、指引和实景。</p>
+<p>AI 可尝试的部分　把经美术确认的细节和可揭示的往事交给模型，拟调查描述或招牌；由场景与叙事人员决定取舍。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>文案与场景同事到同一视角，对照地标和方位；玩家能否找到所指物，文字有无捏造角色或历史。</p>
+<p>走查时追问　“门旁的蓝花”在这个版本的镜头里看得到吗？　笔记会不会先于剧情出现？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省调查点初稿与跨条目统一称呼的时间；记录每批重写数、查证及美术复核时长。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T08-01">T08-01 地点／物件正式名<ul class="tree"><li>使用该版本中的正式地名或物名。</li></ul></li><li id="T08-02">T08-02 在场景中的朝向或位置<ul class="tree"><li>核对物件在当前场景和镜头中的实际位置。</li></ul></li><li id="T08-03">T08-03 玩家看见的细节<ul class="tree"><li>写可被玩家看见或调查到的细节。</li></ul></li><li id="T08-04">T08-04 可揭露的背景层次<ul class="tree"><li>按进度注明可以公开的背景事实。</li></ul></li><li id="T08-05">T08-05 发现后是否留记录<ul class="tree"><li>确认调查后是否写入笔记、地图或其他记录。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T08-06">T08-06 先查哪些原件<ul class="tree"><li>场景设定、地图标记表、可交互物件清单和美术图</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T08-07">T08-07 先找谁核对<ul class="tree"><li>场景设计、相关美术及叙事文案</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T08-08">T08-08 适用条件与处理<ul class="tree"><li>涉及路线引导、解锁位置或线索时查实际可达路径</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T08-09">T08-09 “门旁的蓝花”在这个版本的镜头里看得到吗？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T08-10">T08-10 笔记会不会先于剧情出现？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　场景已可看、调查物成批时适合测从画面与世界书取证。场景仍频繁改动时，先选一处稳定资产。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T09">
+<div class="eyebrow">T09　/　物件、场景与收藏</div>
+<h4>图鉴、收藏手册与成就</h4>
+<p>解锁后可回看的条目或达成提示</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D01">D01</a>　<a href="#D03">D03</a>　<a href="#D05">D05</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>收藏条目、成就名、达成弹窗和领奖反馈可能分属多个状态。需确认命名风格、隐藏条件与何时揭示。</p>
+<p>开稿时核清：收录对象／成就名、解锁依据、何时展示哪些信息、永久描述与瞬时提示分别写什么。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　收集／成就配置、介绍页和相关设定</p>
+<p>找谁核对　解锁规则经手人与叙事文案</p>
+<p>条件依赖　做进度提示时问清数量口径、隐藏成就和已领取状态</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>分别写未解锁、解锁瞬间和可长期回看的文字。称号和趣味描述要能回到达成条件；不同进度查剧透。</p>
+<p>AI 可尝试的部分　用已审标题校准尺度，从达成动作或物件特点提炼命名角度；正文用已确认资料写，解锁条件直接核配置。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>主笔盲评命名是否贴题、雷同或泄底；策划用隐藏、解锁、已领状态预览，核名称和说明是否提前披露。</p>
+<p>走查时追问　收录、解锁奖励、领取奖励是不是三个不同动作？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省批量命名、图鉴初稿和重名排查的时间；对比同批采用数、挑稿与复核时间及剧透退回数。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T09-01">T09-01 收录对象／成就名<ul class="tree"><li>填收录对象或成就的正式名称。</li></ul></li><li id="T09-02">T09-02 解锁依据<ul class="tree"><li>查达成与显示的具体条件。</li></ul></li><li id="T09-03">T09-03 何时展示哪些信息<ul class="tree"><li>把隐藏、解锁和领取阶段的可见信息分开。</li></ul></li><li id="T09-04">T09-04 永久描述与瞬时提示分别写什么<ul class="tree"><li>明确长期存留的条目和只出现一次的提示。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T09-05">T09-05 先查哪些原件<ul class="tree"><li>收集／成就配置、介绍页和相关设定</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T09-06">T09-06 先找谁核对<ul class="tree"><li>解锁规则经手人与叙事文案</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T09-07">T09-07 适用条件与处理<ul class="tree"><li>做进度提示时问清数量口径、隐藏成就和已领取状态</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T09-08">T09-08 收录、解锁奖励、领取奖励是不是三个不同动作？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　成就标题可用来测有梗命名，图鉴正文更适合测设定归纳。先确认标题可否剧透，选相同用途的条目比较。</p>
+</div>
+</details>
+</article>
+</section><section id="type-group-5" class="typegroup" aria-labelledby="type-title-5"><h3 id="type-title-5">节庆信息与玩家进度</h3><p class="groupcriterion">时间、解锁和阅读进度决定哪些内容可见、能承诺什么。多入口内容常需随版本一起改。</p><article class="kind" id="T10">
+<div class="eyebrow">T10　/　节庆信息与玩家进度</div>
+<h4>日历、节庆预告与节日活动信息</h4>
+<p>日历页、城镇公告或活动入口的一组文本</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D01">D01</a>　<a href="#D04">D04</a>　<a href="#D05">D05</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>同一节日要写预告、进行中、结束后的入口说明。依赖游戏内或现实日历、规则、入口和可见人群。</p>
+<p>开稿时核清：活动名和本次用途、可参加的时间与地点、参加条件／入口、当前阶段及能承诺的内容。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　活动案、日历配置和入口原型</p>
+<p>找谁核对　活动设计或维护本版活动的人</p>
+<p>条件依赖　若涉及真实时间、复刻、奖励补发，再确认时区、结束逻辑及对应说明</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>核目标地区的时间、参与条件、复刻版本和资源。将操作告知与节庆语气分层；比对活动界面、日历与本地化版本。</p>
+<p>AI 可尝试的部分　从已确认的活动事实写各阶段候选，整理措辞差异；时区、截止时间、参与条件和入口名从项目配置取。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>活动策划对照开始前、正好开始、刚结束三种时点；在日历、公告、入口分别查日期和参与资格。</p>
+<p>走查时追问　用游戏内日期还是真实日期？　玩家错过活动后是否仍看到同一条？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省运营或活动策划多端改期的核对时间。看改一次排期后的遗漏位置、回改轮数与总人时。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T10-01">T10-01 活动名和本次用途<ul class="tree"><li>填活动本版采用的名称及这条消息的用途。</li></ul></li><li id="T10-02">T10-02 可参加的时间与地点<ul class="tree"><li>确认游戏内或现实的时间口径和参加地点。</li></ul></li><li id="T10-03">T10-03 参加条件／入口<ul class="tree"><li>核实参加门槛、开放的入口和实际可操作的方式。</li></ul></li><li id="T10-04">T10-04 当前阶段及能承诺的内容<ul class="tree"><li>写明当前处于预告、进行或结束阶段，逐项核实可承诺内容。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T10-05">T10-05 先查哪些原件<ul class="tree"><li>活动案、日历配置和入口原型</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T10-06">T10-06 先找谁核对<ul class="tree"><li>活动设计或维护本版活动的人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T10-07">T10-07 适用条件与处理<ul class="tree"><li>若涉及真实时间、复刻、奖励补发，再确认时区、结束逻辑及对应说明</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T10-08">T10-08 用游戏内日期还是真实日期？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T10-09">T10-09 玩家错过活动后是否仍看到同一条？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　若节庆有稳定周期，适合测一份活动事实生成多阶段文案，以及活动改期后能否找全受影响位置。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T17">
+<div class="eyebrow">T17　/　节庆信息与玩家进度</div>
+<h4>加载提示、章节梗概和回顾</h4>
+<p>等待或回归游戏时出现的一条短文</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D01">D01</a>　<a href="#D03">D03</a>　<a href="#D05">D05</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>加载技巧、章节梗概、回归回顾共享展示位置，却依赖不同的玩法事实和玩家进度。短停留时间限制可读长度。</p>
+<p>开稿时核清：展示时机、玩家进度门槛、可靠的技巧或已发生的事实、能否剧透。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　加载／回归界面、解锁记录及剧情摘要</p>
+<p>找谁核对　负责该界面的设计和剧情文案</p>
+<p>条件依赖　存在随机池时核轮换与重复，存在固定阅读时长时核长度</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>根据已解锁进度选择可回顾的事实；加载池区分新老玩家。按可读时长压缩，查早期存档是否提前看到后章信息。</p>
+<p>AI 可尝试的部分　只给当前可知事实提炼候选，按进度出回顾；禁止涉及的后续用评审侧清单核对。玩法技巧请相应策划确认。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>剧情文案用早期和后期存档分别检查信息边界；再看实际停留时间能否读完、随机轮换是否太相近。</p>
+<p>走查时追问　第一次进入的玩家会不会读到只有老玩家才知道的信息？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省逐章节重写摘要和排查复用句的时间。看每个进度段的剧透错、事实漏项及复核人时。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T17-01">T17-01 展示时机<ul class="tree"><li>说明是等待、首次载入、章节回顾还是回流提醒。</li></ul></li><li id="T17-02">T17-02 玩家进度门槛<ul class="tree"><li>定位读到此条时最低进度条件。</li></ul></li><li id="T17-03">T17-03 可靠的技巧或已发生的事实<ul class="tree"><li>技巧要查生效规则，回顾要查实际已经发生的事。</li></ul></li><li id="T17-04">T17-04 能否剧透<ul class="tree"><li>列允许透露的剧情边界。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T17-05">T17-05 先查哪些原件<ul class="tree"><li>加载／回归界面、解锁记录及剧情摘要</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T17-06">T17-06 先找谁核对<ul class="tree"><li>负责该界面的设计和剧情文案</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T17-07">T17-07 适用条件与处理<ul class="tree"><li>存在随机池时核轮换与重复，存在固定阅读时长时核长度</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T17-08">T17-08 第一次进入的玩家会不会读到只有老玩家才知道的信息？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　有可靠的章节进度与已审剧情时，适合测受限摘要、禁剧透和提示池去重。加载笑话另标创意要求。</p>
+</div>
+</details>
+</article>
+</section><section id="type-group-6" class="typegroup" aria-labelledby="type-title-6"><h3 id="type-title-6">操作引导、界面与权限</h3><p class="groupcriterion">先取得实际界面、状态和动作后果。固定结果可直接用模板，AI 可协助起草、核术语、列漏项。</p><article class="kind" id="T15">
+<div class="eyebrow">T15　/　操作引导、界面与权限</div>
+<h4>新手引导、玩法说明与操作提示</h4>
+<p>玩家初次操作的一步指令</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D04">D04</a>　<a href="#D05">D05</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>每步引导都指向当前能执行的动作。按钮正式名、平台输入方式、前置状态和是否能跳过都会改句子。</p>
+<p>开稿时核清：玩家当下要学会的动作、实际按钮和入口名、可操作前提、完成判定、失败后的提示或退出方式。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　功能案、交互原型、已实现界面或录像</p>
+<p>找谁核对　功能设计、界面与实现经手人</p>
+<p>条件依赖　多端共用时核触屏、手柄、键鼠的称呼和操作差异</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>一个引导步骤配能立即执行的动作与成功判定。对齐实际控件、可用前提、多端操作名，走跳过、中断和恢复。</p>
+<p>AI 可尝试的部分　给当前界面和操作顺序，让模型压缩成单步指令，找出沿用旧按钮名的位置；交互同事定按钮与输入方式。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>请一位未读设计稿的人按提示完成动作，观察卡在哪一步；测试核不可点击、跳过或切平台时的表现。</p>
+<p>走查时追问　文案说“点击”时该控件真的可用吗？　自动完成、跳过引导如何处理？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省交互与文案整理多端提示和改名回查的时间。看错误入口、实际卡步、返工及首轮复核时长。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T15-01">T15-01 玩家当下要学会的动作<ul class="tree"><li>一次只确认本步需要学会的操作。</li></ul></li><li id="T15-02">T15-02 实际按钮和入口名<ul class="tree"><li>引用实际控件、入口和动作的名称。</li></ul></li><li id="T15-03">T15-03 可操作前提<ul class="tree"><li>查当前该控件及操作必须满足的条件。</li></ul></li><li id="T15-04">T15-04 完成判定<ul class="tree"><li>确认成功执行后系统用什么判定这步完成。</li></ul></li><li id="T15-05">T15-05 失败后的提示或退出方式<ul class="tree"><li>写明失败、重试、跳过或退出的实际路径。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T15-06">T15-06 先查哪些原件<ul class="tree"><li>功能案、交互原型、已实现界面或录像</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T15-07">T15-07 先找谁核对<ul class="tree"><li>功能设计、界面与实现经手人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T15-08">T15-08 适用条件与处理<ul class="tree"><li>多端共用时核触屏、手柄、键鼠的称呼和操作差异</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T15-09">T15-09 文案说“点击”时该控件真的可用吗？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T15-10">T15-10 自动完成、跳过引导如何处理？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　新手路径稳定且能操作时，适合测模型能否把设计说明写成玩家听得懂、做得到的一步。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T16">
+<div class="eyebrow">T16　/　操作引导、界面与权限</div>
+<h4>界面标签、按钮、弹窗、空状态和错误提示</h4>
+<p>交一组可配置的界面字符串</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D05">D05</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>同一操作可能有按钮、确认框、空状态和错误分支。短句依赖动作后果、可撤销性、状态码、术语、变量与宽度。</p>
+<p>开稿时核清：控件用途、触发原因、行动或后果、可枚举状态与变量、空间限制。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　交互稿、错误／状态枚举和配置格式</p>
+<p>找谁核对　界面设计、实现和测试经手人</p>
+<p>条件依赖　删除、消耗或联网失败时核可否撤销、重试与实际影响；完全可枚举的“获得〔物品〕×〔数量〕”可直接配模板</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>从控件功能和错误枚举出发，分可恢复与不可恢复结果。先写变量和模板，再选提示语；核按钮后果、最长替换和跨处复用。</p>
+<p>AI 可尝试的部分　从状态表和线框图列字符串清单，拟短句、查漏项与术语漂移。占位符走程序校验，AI 对不明后果标待问。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>交互、开发和 QA 对照状态、实测按钮后果与变量；用长名称、窄屏和失败重试复验。先比模板再比 AI 辅助。</p>
+<p>走查时追问　提示归哪种错误？　修改按钮词会不会影响别人引用的同一文本条目？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省策划列状态、文案对术语与 QA 来回报错的时间。看漏写状态、变量错误、误导操作及每个界面的总人时。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T16-01">T16-01 控件用途<ul class="tree"><li>说明按钮、标签、弹窗或空状态解决什么问题。</li></ul></li><li id="T16-02">T16-02 触发原因<ul class="tree"><li>查是哪种操作、错误或数据状态触发。</li></ul></li><li id="T16-03">T16-03 行动或后果<ul class="tree"><li>核准点击后发生的动作及影响。</li></ul></li><li id="T16-04">T16-04 可枚举状态与变量<ul class="tree"><li>列可枚举的状态、变量名和替换内容。</li></ul></li><li id="T16-05">T16-05 空间限制<ul class="tree"><li>记录栏位宽度、字数、换行或其他实际限制。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T16-06">T16-06 先查哪些原件<ul class="tree"><li>交互稿、错误／状态枚举和配置格式</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T16-07">T16-07 先找谁核对<ul class="tree"><li>界面设计、实现和测试经手人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T16-08">T16-08 适用条件与处理<ul class="tree"><li>删除、消耗或联网失败时核可否撤销、重试与实际影响</li></ul></li><li id="T16-09">T16-09 适用条件与处理（2）<ul class="tree"><li>完全可枚举的“获得〔物品〕×〔数量〕”可直接配模板</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T16-10">T16-10 提示归哪种错误？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T16-11">T16-11 修改按钮词会不会影响别人引用的同一文本条目？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　适合作为多依赖对照。已有统一模板的成功提示先用模板；状态多、错误原因容易写混的界面更能说明 AI 价值。</p>
+</div>
+</details>
+</article>
+<article class="kind" id="T19">
+<div class="eyebrow">T19　/　操作引导、界面与权限</div>
+<h4>多人拜访、玩家创作、公开分享</h4>
+<p>仅在本版支持时，交权限／状态反馈或玩家可见说明</p>
+<details class="typedetail">
+<summary>展开本类的资料、写法和验收</summary>
+<div class="inner">
+<p class="ref">
+<a href="#common">共用六步</a>　·　设计资料 <a href="#D05">D05</a>　<a href="#D06">D06</a>　<a href="#D07">D07</a>
+</p>
+<ol class="proc">
+<li>
+<b>接需求，确认本类目标</b>
+<p>拜访、发布、撤回和分享涉及不同主体；房主、访客、旁观者的权限和看到的内容可能不同。</p>
+<p>开稿时核清：发起者和接收者、归属与权限、接受／拒绝／撤回的实际结果、哪些名字或内容由玩家填写。</p>
+</li>
+<li>
+<b>取到原件，找对确认人</b>
+<p>优先原件　多人权限设计、匿名／署名与发布流程、测试账号</p>
+<p>找谁核对　功能设计、产品和指定审核人</p>
+<p>条件依赖　需要处理用户内容时核既有审核与展示规则</p>
+</li>
+<li>
+<b>作创作判断，选择 AI 能接的步骤</b>
+<p>有该功能时先列发起者、接收者、权限和可见范围。用两种身份分别走接受、拒绝、撤回，检查名字代入、归属与公开界面。</p>
+<p>AI 可尝试的部分　从角色权限与状态表生成提示矩阵、挑漏项。署名、可见范围、审核及撤回规则由功能和内容负责人定。</p>
+</li>
+<li>
+<b>审定并验证玩家实际读到的效果</b>
+<p>用不同身份测试账号核谁能看见谁、撤回后显示什么、自填名称怎样替换；交产品或指定审核人确认。</p>
+<p>走查时追问　自定义名称如何代入？　未获邀请的人能看见这条消息吗？</p>
+</li>
+<li>
+<b>交接、返修和下一批复用</b>
+<p>按 <a href="#W08">工作 08</a> 交本类审定版本、使用条件和待验分支；问题分别回到资料、作者或实现。记录此类特有的质量与人时依据。</p>
+<p>可能省产品整理多角色状态、QA 补写用例的时间。比较身份错配、漏状态和每次权限变更的复核工时。</p>
+</li>
+</ol>
+<details class="">
+<summary>查看原图全部字段、条件、职责与核查问题</summary>
+<div class="inner"><ul class="tree"><li>开稿字段<ul class="tree"><li id="T19-01">T19-01 发起者和接收者<ul class="tree"><li>记谁发起请求以及谁接收。</li></ul></li><li id="T19-02">T19-02 归属与权限<ul class="tree"><li>查访问、修改、观看等实际权限和内容归属。</li></ul></li><li id="T19-03">T19-03 接受／拒绝／撤回的实际结果<ul class="tree"><li>逐项核实接受、拒绝、撤回后的状态变化。</li></ul></li><li id="T19-04">T19-04 哪些名字或内容由玩家填写<ul class="tree"><li>列出会被插入的玩家名称、作品名或其他可填写内容。</li></ul></li></ul></li><li>上游依据<ul class="tree"><li id="T19-05">T19-05 先查哪些原件<ul class="tree"><li>多人权限设计、匿名／署名与发布流程、测试账号</li></ul></li></ul></li><li>确认职责<ul class="tree"><li id="T19-06">T19-06 先找谁核对<ul class="tree"><li>功能设计、产品和指定审核人</li></ul></li></ul></li><li>条件依赖<ul class="tree"><li id="T19-07">T19-07 适用条件与处理<ul class="tree"><li>需要处理用户内容时核既有审核与展示规则</li></ul></li></ul></li><li>入职核问<ul class="tree"><li id="T19-08">T19-08 自定义名称如何代入？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li><li id="T19-09">T19-09 未获邀请的人能看见这条消息吗？<ul class="tree"><li>请以本版原件、实际游戏画面或经确认的答复填写。</li></ul></li></ul></li></ul></div>
+</details>
+<p class="subtle">选作试点的条件（讨论稿）　多人或玩家内容功能已确认、能取得权限表时，适合测多视角与异常覆盖；未排期就暂缓。</p>
+</div>
+</details>
+</article>
+</section><details class="">
+<summary>查看 XMind 的共用字段、跨工种职责与缺项记录</summary>
+<div class="inner">
+<ul class="tree">
+<li id="G01">G01 单份文案需求的共用信息<ul class="tree">
+<li>接单时先记什么</li>
+<li>一张真实需求一份记录，按公司现有原件链接留据，需求可以覆盖几种文本。</li>
+<li>共用字段<ul class="tree">
+<li>G01-01 原始需求位置<ul class="tree">
+<li>填真实工单、配置行、已确认消息或其他能回查的原件位置。</li>
+</ul>
+</li>
+<li>G01-02 提需人与收稿人<ul class="tree">
+<li>分列谁提出需求、最终交给谁。</li>
+</ul>
+</li>
+<li>G01-03 游戏版本<ul class="tree">
+<li>填写面向的版本或构建。</li>
+</ul>
+</li>
+<li>G01-04 计划用途<ul class="tree">
+<li>试写、送审或进版，按本单用途填写。</li>
+</ul>
+</li>
+<li>G01-05 最晚交稿时间<ul class="tree">
+<li>写实际截止日期和需要确认的窗口。</li>
+</ul>
+</li>
+<li>G01-06 玩家在哪里<ul class="tree">
+<li>填出现的地点或界面。</li>
+</ul>
+</li>
+<li>G01-07 玩家刚做了什么<ul class="tree">
+<li>写清玩家此前操作及其结果。</li>
+</ul>
+</li>
+<li>G01-08 读后目标<ul class="tree">
+<li>写玩家应该知道、做什么，或应感受到什么。</li>
+</ul>
+</li>
+<li>G01-09 文本类型<ul class="tree">
+<li>按玩家用途选择候选类型，核对本项目是否采用。</li>
+</ul>
+</li>
+<li>G01-10 数量与单位<ul class="tree">
+<li>分别写句、组、场等工作单位和数量。</li>
+</ul>
+</li>
+<li>G01-11 呈现位置<ul class="tree">
+<li>填气泡、追踪栏、日志、字幕等实际挂载位置。</li>
+</ul>
+</li>
+<li>G01-12 写作与语言边界<ul class="tree">
+<li>记目标语言、允许自由创作处、必用原词及不能改的事实。</li>
+</ul>
+</li>
+<li>G01-13 参考样稿与判据<ul class="tree">
+<li>标明异题样稿、通过依据和退稿依据。</li>
+</ul>
+</li>
+<li>G01-14 交稿格式与预览入口<ul class="tree">
+<li>定提交文件或配置位置、预览方式与经手人。</li>
+</ul>
+</li>
+<li>G01-15 资料可用范围<ul class="tree">
+<li>分开记团队内可读、可送获准 Gemini 入口、可入语料库及谁确认。</li>
+</ul>
+</li>
+<li>G01-16 本单上游字段<ul class="tree">
+<li>从适用类型选取需要核准的最小字段，逐一登记。</li>
+</ul>
+</li>
+<li>G01-17 开稿决定<ul class="tree">
+<li>选择可开正式稿、可先写独立部分或暂缓本条。</li>
+</ul>
+</li>
+<li>G01-18 剩余问题及下次核对<ul class="tree">
+<li>记待办问题、补资料者或决策人、回看时间。</li>
+</ul>
+</li>
+<li>G01-19 审定、机制与呈现验收<ul class="tree">
+<li>分别记文案审核、机制核对、呈现验收和提交位置。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li id="G02">G02 状态与盘点口径<ul class="tree">
+<li>给每一项信息判状态</li>
+<li>一项需求可同时有不同状态。文本类型与资料齐备程度分别登记。</li>
+<li>填写口径<ul class="tree">
+<li>G02-01 有<ul class="tree">
+<li>已找到支持本句的有效依据；留能定位的出处、版本和确认人。</li>
+</ul>
+</li>
+<li>G02-02 缺<ul class="tree">
+<li>本单需要，尚未拿到可用材料；记下一步找谁或补什么资料。</li>
+</ul>
+</li>
+<li>G02-03 待定<ul class="tree">
+<li>设计尚未拍板、证据冲突或职责未明；记由谁决定。</li>
+</ul>
+</li>
+<li>G02-04 不适用<ul class="tree">
+<li>写出这条要求在本单用不上的原因。</li>
+</ul>
+</li>
+<li>G02-05 项目存在性<ul class="tree">
+<li>候选类型另记『本版已有／已规划／尚未证实』。问同事要实际画面或已排期需求。</li>
+</ul>
+</li>
+<li>G02-06 按用途归类<ul class="tree">
+<li>玩法标签和呈现位置另记。节庆摊主气泡，指路属委托节点对白，打招呼属闲聊。</li>
+</ul>
+</li>
+<li>G02-07 去重与拆交付<ul class="tree">
+<li>同一句同一处计一次。一张委托中的日志、气泡和按钮分别登记。</li>
+</ul>
+</li>
+<li>G02-08 遇到新系统<ul class="tree">
+<li>宠物照料可有互动反馈、日常招呼、图鉴。装修、种植、烹饪、钓鱼也按实际交付件归类。</li>
+</ul>
+</li>
+<li>G02-09 何时另立新类<ul class="tree">
+<li>发现独立的交付单位、写作标准或确认人时，再拆出一类。</li>
+</ul>
+</li>
+<li>G02-10 有条件的岗位范围<ul class="tree">
+<li>营销、应用商店和社区外宣等需求单列，先请产品核对是否属于本岗位。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>教学填写示例<ul class="tree">
+<li>G02-11 气泡长度<ul class="tree">
+<li>有。教学 JSON 规定 22 字，标点计入，首尾空白不计。可以先验字符数；屏幕能否完整显示另行预览。</li>
+</ul>
+</li>
+<li>G02-12 可对照的已审口吻样稿<ul class="tree">
+<li>缺。教学包只给了“正忙、简短、熟络”的口吻说明。可做练习试写；校准真实文风时要找过稿或由我先写、主笔审定。</li>
+</ul>
+</li>
+<li>G02-13 触发与重复显示<ul class="tree">
+<li>待定。本文的演示方案暂取“与摊主交谈时提醒”；原 JSON没有这个决定。 真单先核对实际触发、是否可重复，再定提醒的写法和该挂到哪一行。</li>
+</ul>
+</li>
+<li>G02-14 录音文件的交付格式<ul class="tree">
+<li>不适用。本次教学请求只交一句书面气泡。正式项目若同时收语音台本，再向音频经手人确认。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li id="G03">G03 从传统原件取得事实<ul class="tree">
+<li>先用手头原件定位事实</li>
+<li>先拿本单局部事实。拿同一条规则的不同版本时，记住来源与生效范围。</li>
+<li>找原件<ul class="tree">
+<li>G03-01 版本策划案、活动案、玩法设计稿<ul class="tree">
+<li>定交付范围、玩家目标、规则意图和目标版本。找实际维护人指出生效章节。概念提案和已排期内容分开登记。</li>
+</ul>
+</li>
+<li>G03-02 任务配置、事件表、文本表和测试用例<ul class="tree">
+<li>看这个版本检查哪个条件、会跳到哪一步、文字在哪个入口出现。请配表或实现经手人指出对应构建；测试经手人说明如何复现以及有哪些例外。</li>
+</ul>
+</li>
+<li>G03-03 世界观设定、剧情大纲、分场稿、角色小传、历史批注与定稿<ul class="tree">
+<li>找可用称谓、角色动机、说话尺度、已经向玩家揭示的信息。把口吻示例与本场事实分别标注。 问主笔或获授权文案哪一版仍有效、哪条批注只是该场的选择；采用过的旧台词也要核对今天的关系阶段。</li>
+</ul>
+</li>
+<li>G03-04 界面稿、实机截图、录屏、演出样片、配音样带<ul class="tree">
+<li>定位玩家实际见到或听到什么，记版本、操作顺序和截图时刻。一个画面只能证明一次表现；跨分支、领取时点、是谁改状态，需再查配置或设计决定。</li>
+</ul>
+</li>
+<li>G03-05 口头确认、会谈消息或我补写的草案<ul class="tree">
+<li>把结论复述成一句可核准的话，记日期、适用版本；候选创意单列。请有权决定该事项的人确认并链接回原需求。未确认的设想标「待定」，写明如果不定会影响哪句。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>补设计<ul class="tree">
+<li>G03-06 影响局部时先写可确认的句子<ul class="tree">
+<li>缺动机或关系，承接该场的叙事策划可提两种写法，请获授权者定；若只影响领奖句，可以先写指路句。</li>
+</ul>
+</li>
+<li>G03-07 规则、载体或跨线争议<ul class="tree">
+<li>奖励、解锁、重试、日程由拥有规则设计权的人补；镜头、字号与音频入点找对应表现或实现经手人。跨线冲突找项目指定负责人。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>冲突处理<ul class="tree">
+<li>G03-08 版本画面、红笔批注、口头回忆相悖<ul class="tree">
+<li>记录各自出处和适用版本，请有权决定该事项的人确认本次写作依据。领取后的截图不能倒推出交付前已到账；定稿本身不足以推断修改原因。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>开稿判断<ul class="tree">
+<li>G03-09 本段能否出现仍不确定<ul class="tree">
+<li>先处理依赖或用标明假设的草案请对方选择；正式稿用已经核准的事实。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li id="C01">C01 跨工种取材与补设计<ul class="tree">
+<li>因问题找对应经手人</li>
+<li>下列角色是找人线索。入职后把姓名、权限、原件和结论填在记录内。</li>
+<li>跨工种核对<ul class="tree">
+<li>C01-01 世界规则、称谓、角色口吻或知情边界没定<ul class="tree">
+<li>原件与经手人：设定案、剧情稿、角色列传、前后场及已审样稿；相应的叙事设计者、该线负责文案或主笔。需要定下：谁补哪一条设定，谁核准，哪版起生效，影响哪几场。本人获授该项设计权时可以起草选择案。</li>
+</ul>
+</li>
+<li>C01-02 玩家能不能操作、奖励何时到账、下一次触发什么<ul class="tree">
+<li>原件与经手人：玩法／任务／数值案、事件脚本和当前配置；对应规则的设计与配置维护人。需要定下：对应条件、哪个操作改变哪个值、由谁确认。新规则与现有实现分开记下，注明按哪个交付版本写。</li>
+</ul>
+</li>
+<li>C01-03 需求范围、优先级、是否入版或是否允许调用模型仍不明<ul class="tree">
+<li>原件与经手人：需求条目、里程碑、版本变更记录；提需人、项目或产品负责人、公司指定的数据使用审批人。需要定下：本轮要交几条、为谁解决什么、走哪种审核；允许使用哪批材料和入口。权限未明时先在获准范围内人工备料。</li>
+</ul>
+</li>
+<li>C01-04 场景里能看见／拿到什么，角色能否做出这段动作<ul class="tree">
+<li>原件与经手人：原画、场景图、资源清单、分镜及当版实机；相应美术、动作、演出经手人。需要定下：哪些是已落地的可见细节，哪些仍是意向；若资源赶不上，谁决定改台词或改表现。</li>
+</ul>
+</li>
+<li>C01-05 是否配音、能说多长、字幕从哪一拍开始<ul class="tree">
+<li>原件与经手人：配音台本、音频资源、演出时间线或试听；音频与演出经手人。需要定下：是否锁音、可改窗口、时长与起止点；需试听或补录的条目。</li>
+</ul>
+</li>
+<li>C01-06 面板显示什么、屏内能放多少字、按钮实际叫什么<ul class="tree">
+<li>原件与经手人：界面原型、当前界面和目标分辨率；界面设计和交互负责人。需要定下：栏位、断行、滚动、遮挡、读屏标题（如适用）。实际计长规则和待验的极端显示条件。</li>
+</ul>
+</li>
+<li>C01-07 一条文案如何填入表，运行时用的是哪个值<ul class="tree">
+<li>原件与经手人：配置表、字符串资源、变量定义及测试版本；文本配置维护人与实现经手人。需要定下：已存在的引用方式、占位符类型、空值／复数处理（按语言）、同一文本是否多处复用；若尚未实现，记录约定和验证日期。</li>
+</ul>
+</li>
+<li>C01-08 多语言版本、平台送审、运营期改词是否在范围内<ul class="tree">
+<li>原件与经手人：目标市场／版本清单、术语表、平台或本地化要求；产品指定的运营、本地化、内容审核经手人。需要定下：适用语言、禁用称呼、变量顺序与交付窗口；只有涉及的条目才增加这类审查。</li>
+</ul>
+</li>
+<li>C01-09 能否复现触发、退回文案后由谁再验<ul class="tree">
+<li>原件与经手人：对应包版本、复现步骤、测试账号和缺陷记录；测试、配置接收人、原需求验收人。需要定下：给定初始状态，实际操作后出现哪一条，和哪份设计核对；标清文案审定、配置接收、游戏内验证各自的结论。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul class="tree">
+<li id="R01">R01 出处与缺项登记<ul class="tree">
+<li>设计记录的共用字段</li>
+<li>每项事实或待决字段单独填一行。同一份记录有定案也有未决项时，把未决项另行登记。</li>
+<li>出处字段<ul class="tree">
+<li>R01-01 对象／字段<ul class="tree">
+<li>指出正在核对的对象及具体字段。</li>
+</ul>
+</li>
+<li>R01-02 值或待问的问题<ul class="tree">
+<li>已知就填值，未定就填影响写作的问题。</li>
+</ul>
+</li>
+<li>R01-03 资料状态<ul class="tree">
+<li>按有、缺、待定、不适用核对各项。</li>
+</ul>
+</li>
+<li>R01-04 原件位置与版本<ul class="tree">
+<li>记原件、页码／行位／配置键或测试包；注明版本。</li>
+</ul>
+</li>
+<li>R01-05 提出或维护人<ul class="tree">
+<li>填负责提出设计、维护原件的实际人。</li>
+</ul>
+</li>
+<li>R01-06 核准人与生效时间<ul class="tree">
+<li>补姓名、确认日及生效版本或日期。</li>
+</ul>
+</li>
+<li>R01-07 适用范围<ul class="tree">
+<li>明确此次规则适用的节点、角色、阶段或文本。</li>
+</ul>
+</li>
+<li>R01-08 可否送入获准模型<ul class="tree">
+<li>记录可使用的材料范围及确认结果。</li>
+</ul>
+</li>
+<li>R01-09 未决项由谁补<ul class="tree">
+<li>指定补资料或提出设计的人，和有权核准的人分开。</li>
+</ul>
+</li>
+<li>R01-10 何时回核<ul class="tree">
+<li>写下次查证日期，以及按决定要调整的稿或输入。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li id="R02">R02 怎样从需求追到文本<ul class="tree">
+<li>需求、节点、玩法和文本的关联</li>
+<li>委托气泡可同时关联人物剧情和进度。菜单按钮可以只关联界面与文本，独立道具介绍也可以不挂章场。</li>
+<li>关联关系<ul class="tree">
+<li>R02-01 一次文案需求 → 文本条目<ul class="tree">
+<li>一张需求要求交付一条或多条，一行一种用途。</li>
+</ul>
+</li>
+<li>R02-02 局部世界设定与角色卡 → 剧情或交互节点<ul class="tree">
+<li>限定事实、口吻和知情范围。</li>
+</ul>
+</li>
+<li>R02-03 剧情线 → 章 → 分场 → 剧情节点<ul class="tree">
+<li>分场安排本场的戏，需要时细到节拍；一场可对应多个节点。</li>
+</ul>
+</li>
+<li>R02-04 游戏任务及阶段 → 交互节点<ul class="tree">
+<li>确定当前要处理哪个任务阶段的交互。</li>
+</ul>
+</li>
+<li>R02-05 触发事件 → 节点判断<ul class="tree">
+<li>事件唤起检查；未命中入口条件时依设计处理。</li>
+</ul>
+</li>
+<li>R02-06 当前玩法状态 → 进入条件<ul class="tree">
+<li>查询当时的值，判定该节点能否显示。</li>
+</ul>
+</li>
+<li>R02-07 节点及命中分支 → 对白或配置文本条目<ul class="tree">
+<li>按分支选择要显示的气泡、选项、日志或失败提示。</li>
+</ul>
+</li>
+<li>R02-08 状态转换规则 → 新状态值<ul class="tree">
+<li>由规则指定的动作成功后，执行系统写入新值。</li>
+</ul>
+</li>
+<li>R02-09 分别确认设计、实现和审核责任<ul class="tree">
+<li>找玩法设计经手人核规则；找配置或实现经手人核读写位置及生效版本；由授权人批准新规则。角色动机或知情未定时，承接叙事设计的人补方案，叙事审定人拍板。</li>
+</ul>
+</li>
+<li>R02-10 从本单取材<ul class="tree">
+<li>从需求找文本或原配置行，沿节点查任务、分支、状态与规则，再按角色和关系阶段找口吻。</li>
+</ul>
+</li>
+<li>R02-11 筛选有效片段<ul class="tree">
+<li>同一任务的收齐前、收齐后、交付后分别按节点或进入条件取材，只取当前有效、获准使用的内容。</li>
+</ul>
+</li>
+<li>R02-12 没有正式标识时<ul class="tree">
+<li>暂用原表名、工作表、行名与版本定位，拿到真实标识后补映射。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+</section>
+<section id="pilot"><h2>从版本需求选试点，到研发包里验收</h2>
+<p>以下四项来自最新版项目准备 XMind 的「试点选择与研发包」画布。春节前的搭配是讨论稿里的候选方案，具体文本、排期和验收终点由项目确认。</p><article id="pilot-scope" class="pilotbranch"><h3>先核本版需求与交付单位</h3><dl><dt>项目状态</dt><dd>每类先填本版已有、已排期、待证实或不适用，并记一张当前需求、一屏画面或一位可确认的人。原总表里的 19 类都是候选。</dd><dt>选题顺序</dt><dd>先看下一版是否真要交、是否会再出现，再看有没有生效资料、同类过稿、能抽空看稿的人，以及在哪里看到玩家端结果。缺一项就记明影响与替代。</dd><dt>一条需求可以含三份交件</dt><dd>以雨天送伞为教学例，可分别有居民收伞的反应、旧伞的物品描述和背包已满时的提示。三处共享事件背景，各有文本编号、上游与审核人。</dd><dt>有梗是要求，随具体稿标记</dt><dd>日常气泡、道具风味、成就名都可能需要幽默；交易和错误提示要先让玩家知道动作后果。记录笑点来自谁、什么处境，以及游戏允许怎样调侃。</dd></dl></article><article id="pilot-types" class="pilotbranch"><h3>试点组合与可替换项</h3><p>讨论稿按“一项主交付、两项小样”组织。主交付跟到约定终点，两项小样分别检验趣味表达和界面状态；它们各有独立的质量与成本判断。</p><dl><dt>主交付 · 角色关系反应 <a href="#T02">T02</a></dt><dd>同一件礼物换角色或关系阶段。核对称呼、潜台词、知情范围和实际互动结果。个人追一批到项目约定终点，再用新需求复验。若版本更急需委托，可改选 <a href="#T03">T03</a>。</dd><dt>小样 · 有梗短句 <a href="#T06">T06</a> 或 <a href="#T09">T09</a></dt><dd>只选项目确实需要趣味的栏位。限相同时间或候选预算，记录人工原句、AI 候选、采用与改写。让主笔盲选并说出取舍；若整批重写，保留构思辅助用途。</dd><dt>小样 · 界面状态 <a href="#T16">T16</a></dt><dd>选同一功能的成功、可恢复失败、不可恢复失败。固定反馈用模板作基线，AI 另做状态清单、短句和查漏；用原型或实机对照操作后果。</dd><dt>何时扩大</dt><dd>主线持续服务版本。另两类在同条件下换题仍能达到约定质量、团队总工时合算且确有待交批次时，再升级为常规生产。第二位文案独立试用可放节后。</dd></dl></article><article id="pilot-check" class="pilotbranch"><h3>怎样验证团队提效</h3><dl><dt>对照</dt><dd>同作者用现行方法和 AI 辅助方法做相近难度的陌生需求，共用同一版资料、交件单位、候选预算与评审口径。枚举型 UI 同时比现有模板。练习与示范另放。</dd><dt>质量</dt><dd>先查错玩法、角色越界、剧透、占位符等硬错，再看主笔对风格和创意的取舍。分别记录首次通过、需小改、整条重写，以及实际采用。</dd><dt>人时</dt><dd>记录备料、构思、生成操作、挑稿、人工改稿、主笔复核与必要的配置复测时间。按相同审核终点求每件合格稿团队人时，另记模型费用及一次性建库成本。</dd><dt>汇报</dt><dd>先报样本数、条件和实际结果。只有小样时，可以说明哪里较省时、哪里更费劲；换作者、换题材的结论留待复验。</dd></dl></article><article id="pilot-build" class="pilotbranch"><h3>研发包与文案怎样验</h3><dl><dt>包里有什么</dt><dd>内部研发包通常让团队在同一版程序、资源和相配的配置上操作或演示。它可能只含一个小场景；有些功能仍在编辑器、原型或单独的测试环境。包的叫法和发布频率问本组。</dd><dt>先问这一包怎样拿</dt><dd>问项目或 QA：现在能跑到哪一段？你们说的这一包是可运行客户端、资源或配置更新，还是一批待交内容？对应哪次测试，哪版配置、哪个账号或存档能触发？</dd><dt>以送礼为例</dt><dd>先在文档和配置核角色与领取条件。能看到演示时看文本位置，能亲自操作时走收下、拒收和背包满三条路，核台词、按钮与背包实际结果是否一致。</dd><dt>没有可用包时</dt><dd>用交互原型、带版本的录屏、状态表或同事现场演示先验可见部分。记录文案审定、配置接收和游戏内验证各自进度，写明未验路径以及下次在哪版补验。</dd></dl></article></section><section id="theory">
+<h2>23 讲理论分别解决哪个工作问题</h2>
+<p>“直接应用”适合对着真实任务练；“条件应用”在材料规模或任务类型需要时使用；“协作判断”和“理解原理”帮助你说明约束、向平台提需求。模型训练与部署相关课程保留其实际判断价值。</p>
+<div class="index lessonindex">
+<a href="#L01">L01 语言模型在预测什么</a>
+<a href="#L02">L02 分词与向量表示</a>
+<a href="#L03">L03 Transformer怎样计算</a>
+<a href="#L04">L04 语料与预训练目标</a>
+<a href="#L05">L05 损失、优化与规模定律</a>
+<a href="#L06">L06 监督微调与偏好学习</a>
+<a href="#L07">L07 解码与生成的不确定性</a>
+<a href="#L08">L08 推理服务与显存</a>
+<a href="#L09">L09 API、上下文与RAG</a>
+<a href="#L10">L10 关键词、向量与检索排序</a>
+<a href="#L11">L11 图检索与多跳证据</a>
+<a href="#L12">L12 提示、示例与长期记忆</a>
+<a href="#L13">L13 工具调用与Agent</a>
+<a href="#L14">L14 怎样评测语言模型</a>
+<a href="#L15">L15 对齐、可靠性与可解释性</a>
+<a href="#L16">L16 多模态表示与生成</a>
+<a href="#L17">L17 推理模型与测试时计算</a>
+<a href="#L18">L18 稀疏架构与分布式训练</a>
+<a href="#L19">L19 读懂语言模型公式</a>
+<a href="#L20">L20 从奖励到策略更新</a>
+<a href="#L21">L21 蒸馏、量化与低秩适配</a>
+<a href="#L22">L22 长序列架构怎样保留信息</a>
+<a href="#L23">L23 检索增强生成的设计与验证</a>
+</div>
+<article class="lesson" id="L01">
+<div class="eyebrow">L01　/　直接应用</div>
+<h3>语言模型在预测什么</h3>
+<p>
+<b>模型为什么能流畅地写错？</b>　下一 token 预测依据输入中的模式。把未经核准的世界和玩法陈述标为待核，让作者把输出逐条对回原件。</p>
+<p>应用到　<span class="links">
+<a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W04">04 制定评价标准、标注与内容评测</a>
+</span>
+</p>
+<a class="source" href="../理论课程/01-语言模型在预测什么.md">读第 01 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L02">
+<div class="eyebrow">L02　/　直接应用</div>
+<h3>分词与向量表示</h3>
+<p>
+<b>一页材料要切到多细？</b>　token 是模型处理单位，屏幕字数由产品口径决定。资料按可独立引用的条款切，嵌入向量用于找近义表达，保留出处。</p>
+<p>应用到　<span class="links">
+<a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W11">11 创意资料搜集、分类与入库</a>
+</span>
+</p>
+<a class="source" href="../理论课程/02-分词与向量表示.md">读第 02 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L03">
+<div class="eyebrow">L03　/　直接应用</div>
+<h3>Transformer怎样计算</h3>
+<p>
+<b>把整套背景塞进去，人物为何还会串？</b>　注意力对可见内容建立联系，相关内容也会相互干扰。并列不同关系阶段时明确当前场景，记录真正进入请求的片段。</p>
+<p>应用到　<span class="links">
+<a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W06">06 优化知识取用、上下文和提示词</a>
+</span>
+</p>
+<a class="source" href="../理论课程/03-Transformer怎样计算.md">读第 03 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L04">
+<div class="eyebrow">L04　/　理解原理</div>
+<h3>语料与预训练目标</h3>
+<p>
+<b>为什么要记录项目语料来自哪里？</b>　预训练从大量样本中学习分布。当前岗位仍需为文风参考另建获批且有代表性的项目样本；新定稿要显式入库并在后续取用。</p>
+<p>应用到　<span class="links">
+<a href="#W05">05 建设、使用与维护项目语料库</a>
+</span>
+</p>
+<a class="source" href="../理论课程/04-语料与预训练目标.md">读第 04 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L05">
+<div class="eyebrow">L05　/　理解原理</div>
+<h3>损失、优化与规模定律</h3>
+<p>
+<b>损失下降能说明台词更适合角色吗？</b>　损失度量训练目标上的预测误差；编辑关心事实、动机、口吻和可用性。将项目验收建立在人审和代表性任务上。</p>
+<p>应用到　<span class="links">
+<a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+</p>
+<a class="source" href="../理论课程/05-损失、优化与规模定律.md">读第 05 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L06">
+<div class="eyebrow">L06　/　理解原理</div>
+<h3>监督微调与偏好学习</h3>
+<p>
+<b>不微调时，示范和偏好还值不值得存？</b>　监督微调使用理想示范，偏好学习使用比较信号。日常可把过审样例放提示里、把偏好理由做审核锚点，记录其适用条件。</p>
+<p>应用到　<span class="links">
+<a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W05">05 建设、使用与维护项目语料库</a> <a href="#W06">06 优化知识取用、上下文和提示词</a>
+</span>
+</p>
+<a class="source" href="../理论课程/06-监督微调与偏好学习.md">读第 06 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L07">
+<div class="eyebrow">L07　/　直接应用</div>
+<h3>解码与生成的不确定性</h3>
+<p>
+<b>为何同一个提示有时好有时坏？</b>　解码逐个选择 token。贪心选择最高分，采样可产生不同候选。记录候选数、可控设置、选择成本；同一题一次写对不足以说明稳定。</p>
+<p>应用到　<span class="links">
+<a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+</p>
+<a class="source" href="../理论课程/07-解码与生成的不确定性.md">读第 07 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L08">
+<div class="eyebrow">L08　/　协作判断</div>
+<h3>推理服务与显存</h3>
+<p>
+<b>工具看似快，整单还要等多久？</b>　输入预填充、逐步解码、排队与并发影响等待和吞吐。分别计首次可见、完成返回和人工交付时间，必要时和平台核容量。</p>
+<p>应用到　<span class="links">
+<a href="#W07">07 搭建 AI 叙事工作流</a> <a href="#W09">09 把已验证的步骤做成内部工具</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+</p>
+<a class="source" href="../理论课程/08-推理服务与显存.md">读第 08 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L09">
+<div class="eyebrow">L09　/　直接应用</div>
+<h3>API、上下文与RAG</h3>
+<p>
+<b>本次请求究竟知道什么？</b>　API 把输入交给模型。稳定任务要求、本次状态、取回原文和示例分别标清，保存组装后的实际请求；换会话需重新取得相关信息。</p>
+<p>应用到　<span class="links">
+<a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W09">09 把已验证的步骤做成内部工具</a> <a href="#W12">12 把自然语言需求整理为创意简报</a>
+</span>
+</p>
+<a class="source" href="../理论课程/09-API、上下文与RAG.md">读第 09 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L10">
+<div class="eyebrow">L10　/　直接应用</div>
+<h3>关键词、向量与检索排序</h3>
+<p>
+<b>专名查不到，近似角色又太多怎么办？</b>　关键词检索善于匹配明确词项，向量可找近义表达。先按权限、版本和阶段过滤，必要时混合召回再重排，拿有标准出处的问题测试。</p>
+<p>应用到　<span class="links">
+<a href="#W05">05 建设、使用与维护项目语料库</a> <a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W11">11 创意资料搜集、分类与入库</a> <a href="#W13">13 按创意需求推荐素材并吸收反馈</a>
+</span>
+</p>
+<a class="source" href="../理论课程/10-关键词、向量与检索排序.md">读第 10 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L11">
+<div class="eyebrow">L11　/　条件应用</div>
+<h3>图检索与多跳证据</h3>
+<p>
+<b>角色怎么可能知道这件事？</b>　多跳检索沿“角色—在场事件—已知线索”查证。关系密集时可用图结构；简单主键问题直接查表。验证每一跳的来源。</p>
+<p>应用到　<span class="links">
+<a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W06">06 优化知识取用、上下文和提示词</a>
+</span>
+</p>
+<a class="source" href="../理论课程/11-图检索与多跳证据.md">读第 11 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L12">
+<div class="eyebrow">L12　/　直接应用</div>
+<h3>提示、示例与长期记忆</h3>
+<p>
+<b>今天改过的口吻，下次怎样继续生效？</b>　提示、少样本示例与外部记忆作用不同。让有适用范围的编辑决定进入获批样例或规则；下次调用显式取用，再测迁移。</p>
+<p>应用到　<span class="links">
+<a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W05">05 建设、使用与维护项目语料库</a> <a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W12">12 把自然语言需求整理为创意简报</a>
+</span>
+</p>
+<a class="source" href="../理论课程/12-提示、示例与长期记忆.md">读第 12 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L13">
+<div class="eyebrow">L13　/　协作判断</div>
+<h3>工具调用与Agent</h3>
+<p>
+<b>模型说“已入库”，怎样知道写入成功？</b>　工具调用是行动请求，宿主负责授权、校验、执行与返回。保存真实结果，审核和写配置分别设放行条件。</p>
+<p>应用到　<span class="links">
+<a href="#W07">07 搭建 AI 叙事工作流</a> <a href="#W08">08 配置交付、实机与本地化验收</a> <a href="#W09">09 把已验证的步骤做成内部工具</a>
+</span>
+</p>
+<a class="source" href="../理论课程/13-工具调用与Agent.md">读第 13 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L14">
+<div class="eyebrow">L14　/　直接应用</div>
+<h3>怎样评测语言模型</h3>
+<p>
+<b>两版提示哪一版值得保留？</b>　定义评价单位、错误严重度、评分人和对照条件。盲评、回归和留出题各回答不同问题，报告样本及分母。</p>
+<p>应用到　<span class="links">
+<a href="#W03">03 盘点文本类型与生产难点</a> <a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+</p>
+<a class="source" href="../理论课程/14-怎样评测语言模型.md">读第 14 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L15">
+<div class="eyebrow">L15　/　直接应用</div>
+<h3>对齐、可靠性与可解释性</h3>
+<p>
+<b>回答忠实复述了旧设定，该怎么判？</b>　忠实性查是否有材料支持，事实性还要核当前生效的项目设定。标出资料错误或生成错用；模型自述的理由不能代替原件。</p>
+<p>应用到　<span class="links">
+<a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W12">12 把自然语言需求整理为创意简报</a>
+</span>
+</p>
+<a class="source" href="../理论课程/15-对齐、可靠性与可解释性.md">读第 15 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L16">
+<div class="eyebrow">L16　/　条件应用</div>
+<h3>多模态表示与生成</h3>
+<p>
+<b>图、原画、演出录屏怎样成为依据？</b>　图文表示可帮助检索视觉参考。标图中可观察的内容、帧或时间码，与作者解释分开；人物动机、授权与当版玩法另行核实。</p>
+<p>应用到　<span class="links">
+<a href="#W02">02 独立创作与 AI 辅助出稿</a> <a href="#W08">08 配置交付、实机与本地化验收</a> <a href="#W11">11 创意资料搜集、分类与入库</a> <a href="#W13">13 按创意需求推荐素材并吸收反馈</a>
+</span>
+</p>
+<a class="source" href="../理论课程/16-多模态表示与生成.md">读第 16 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L17">
+<div class="eyebrow">L17　/　条件应用</div>
+<h3>推理模型与测试时计算</h3>
+<p>
+<b>多出几稿、做一次自动检查，值不值？</b>　测试时计算增加搜索或检查机会，同时增加等待与筛选。固定质量门槛，比较新增候选带来的实际收益与成本。</p>
+<p>应用到　<span class="links">
+<a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W09">09 把已验证的步骤做成内部工具</a> <a href="#W10">10 核算质量、合格产量与团队成本</a> <a href="#W13">13 按创意需求推荐素材并吸收反馈</a>
+</span>
+</p>
+<a class="source" href="../理论课程/17-推理模型与测试时计算.md">读第 17 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L18">
+<div class="eyebrow">L18　/　理解原理</div>
+<h3>稀疏架构与分布式训练</h3>
+<p>
+<b>平台换了架构，文案团队怎样参与选择？</b>　稀疏激活及分布式训练影响模型资源配置。参数和并行方案由平台解释；内容侧提供代表任务，在相同条件下评质量、延迟与费用。</p>
+<p>应用到　<span class="links">
+<a href="#W09">09 把已验证的步骤做成内部工具</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+</p>
+<a class="source" href="../理论课程/18-稀疏架构与分布式训练.md">读第 18 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L19">
+<div class="eyebrow">L19　/　直接应用</div>
+<h3>读懂语言模型公式</h3>
+<p>
+<b>如何识别“分数好看、玩家仍会误读”？</b>　softmax 表示候选 token 的相对概率，文案质量需另用业务标准测量。读报表注明分母、聚合方式和关键类型，先看原句证据。</p>
+<p>应用到　<span class="links">
+<a href="#W03">03 盘点文本类型与生产难点</a> <a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+</p>
+<a class="source" href="../理论课程/19-读懂语言模型公式.md">读第 19 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L20">
+<div class="eyebrow">L20　/　理解原理</div>
+<h3>从奖励到策略更新</h3>
+<p>
+<b>为什么优化一个指标反而写得更差？</b>　奖励是目标的代理，偏窄的奖励可能诱导取巧。审稿时把长度、事实、人物和叙事作用分开，查看高分却误导玩家的样本。</p>
+<p>应用到　<span class="links">
+<a href="#W04">04 制定评价标准、标注与内容评测</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+</p>
+<a class="source" href="../理论课程/20-从奖励到策略更新.md">读第 20 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L21">
+<div class="eyebrow">L21　/　理解原理</div>
+<h3>蒸馏、量化与低秩适配</h3>
+<p>
+<b>有人建议微调、量化或换小模型时，怎样回应？</b>　蒸馏迁移能力，量化降低数值精度，低秩适配用于参数高效训练。当前托管生成场景，先提交质量、成本、权限与样本证据供平台选型。</p>
+<p>应用到　<span class="links">
+<a href="#W09">09 把已验证的步骤做成内部工具</a> <a href="#W10">10 核算质量、合格产量与团队成本</a>
+</span>
+</p>
+<a class="source" href="../理论课程/21-蒸馏、量化与低秩适配.md">读第 21 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L22">
+<div class="eyebrow">L22　/　条件应用</div>
+<h3>长序列架构怎样保留信息</h3>
+<p>
+<b>整部剧情放得进窗口，能否找对前文？</b>　长序列架构以不同方式保存与访问历史。构造需要用到早期信息和分支条件的题，比较全文、摘要和分段检索的证据与成稿。</p>
+<p>应用到　<span class="links">
+<a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W06">06 优化知识取用、上下文和提示词</a>
+</span>
+</p>
+<a class="source" href="../理论课程/22-长序列架构怎样保留信息.md">读第 22 讲原文 ↗</a>
+</article>
+<article class="lesson" id="L23">
+<div class="eyebrow">L23　/　直接应用</div>
+<h3>检索增强生成的设计与验证</h3>
+<p>
+<b>知识库升级怎样判断真的变好了？</b>　RAG 设计需要同时检验取材和用材。用标注的原件测候选证据，给正确原件单测生成，再测整条流程并比较改版前后。</p>
+<p>应用到　<span class="links">
+<a href="#W01">01 项目设定、设计文档与海外热点</a> <a href="#W06">06 优化知识取用、上下文和提示词</a> <a href="#W09">09 把已验证的步骤做成内部工具</a> <a href="#W13">13 按创意需求推荐素材并吸收反馈</a>
+</span>
+</p>
+<a class="source" href="../理论课程/23-检索增强生成的设计与验证.md">读第 23 讲原文 ↗</a>
+</article>
+</section>
+<section id="sources">
+<h2>资料与使用范围</h2>
+<p>文本分类、19 个小类的生产与审核口径，以及试点和研发包判断，按项目准备 XMind《15-文本类型的AI生产分类与试点选择-讨论稿》核对。开稿字段、确认职责和七类设计资料沿用其「文本类型」「设计资料怎样组织」画布。13 项工作与 23 讲是本手册的学习索引。</p>
+<ul>
+<li>
+<a href="AI叙事策划工作与理论导航.xmind">配套 XMind · 工作、路径、理论、文本类型与设计资料</a>
+</li>
+<li>
+<a href="../文种与训练/15-文本类型与设计资料总表.xmind">原版 XMind · 文本类型与设计资料总表</a>
+</li>
+<li>
+<a href="../文种与训练/15-文本类型的AI生产分类与试点选择-讨论稿.xmind">原版 XMind · AI 生产分类与试点选择（讨论稿）</a>
+</li>
+<li>
+<a >同源说明 · 游戏文案设计文档与上游依赖</a>
+</li>
+<li>
+<a >原学习路线 · 理论与实践</a>
+</li>
+</ul>
+</section>
+</main>
+</div>
+<script>
+function reveal(){const id=location.hash.slice(1),el=document.getElementById(id);if(!el)return;for(let parent=el.parentElement;parent;parent=parent.parentElement){if(parent.tagName==='DETAILS')parent.open=true}if(/^(T|W)\d\d$/.test(id)){const sub=el.querySelector('details');if(sub)sub.open=true}requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+addEventListener('hashchange',reveal);if(location.hash)reveal();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)reveal()});
+</script>
+</body>
+</html>

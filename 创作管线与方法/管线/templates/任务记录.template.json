@@ -1,0 +1,12 @@
+{
+  "title": "填写本轮具体任务",
+  "stage": "concept",
+  "artifact_type": "concept_brief",
+  "scope": "本轮只处理创作概念，不生成剧情正文",
+  "instructions": "填写本次实际交给AI的任务指令。需写明依据、输出范围、未决内容如何保留；不要事后重建。",
+  "inputs": ["input/01-创作概念.md"],
+  "sample_ids": [],
+  "references": [],
+  "blocking_questions": ["模板未填写，不能直接投用"],
+  "output_status": "analysis"
+}
